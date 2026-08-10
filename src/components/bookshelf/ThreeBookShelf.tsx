@@ -20,80 +20,79 @@ function createBookTextures(book: BookData): {
   backTexture: THREE.CanvasTexture;
   pageTexture: THREE.CanvasTexture;
 } {
-  // 1. Spine Texture
+  const foilColor = book.foilType === "gold" ? "#e6ca65" : book.foilType === "silver" ? "#e2e8f0" : "#d97736";
+
+  // 1. Spine Texture (Facing Viewer on Shelf, +Z Face)
   const spineCanvas = document.createElement("canvas");
   spineCanvas.width = 256;
   spineCanvas.height = 1024;
   const spineCtx = spineCanvas.getContext("2d")!;
 
-  // Background cloth color with subtle gradient
+  // Background cloth color with vertical cylinder lighting gradient
   const spineGrad = spineCtx.createLinearGradient(0, 0, spineCanvas.width, 0);
   spineGrad.addColorStop(0, adjustColor(book.clothColor, -25));
-  spineGrad.addColorStop(0.2, adjustColor(book.clothColor, 10));
+  spineGrad.addColorStop(0.15, adjustColor(book.clothColor, 12));
   spineGrad.addColorStop(0.5, book.clothColor);
-  spineGrad.addColorStop(0.8, adjustColor(book.clothColor, -15));
+  spineGrad.addColorStop(0.85, adjustColor(book.clothColor, -15));
   spineGrad.addColorStop(1, adjustColor(book.clothColor, -35));
   spineCtx.fillStyle = spineGrad;
   spineCtx.fillRect(0, 0, spineCanvas.width, spineCanvas.height);
 
-  // Subtle cloth texture noise
+  // Cloth weave texture
   addClothWeave(spineCtx, spineCanvas.width, spineCanvas.height);
 
   // Top/Bottom Foil Gold/Silver Ribbons
-  const foilColor = book.foilType === "gold" ? "#e6ca65" : book.foilType === "silver" ? "#e2e8f0" : "#d97736";
   spineCtx.strokeStyle = foilColor;
   spineCtx.lineWidth = 4;
-  spineCtx.strokeRect(16, 24, spineCanvas.width - 32, 12);
-  spineCtx.strokeRect(16, spineCanvas.height - 36, spineCanvas.width - 32, 12);
+  spineCtx.strokeRect(16, 24, spineCanvas.width - 32, 10);
+  spineCtx.strokeRect(16, spineCanvas.height - 34, spineCanvas.width - 32, 10);
 
-  // Decorative motif at top
-  drawMotif(spineCtx, 128, 70, 24, book.foilMotif, foilColor);
+  // Decorative motif at top of spine
+  drawMotif(spineCtx, 128, 68, 22, book.foilMotif, foilColor);
 
   // GS Paper Tag on spine
   spineCtx.fillStyle = foilColor;
-  spineCtx.font = "bold 24px 'Geist Mono', monospace";
+  spineCtx.font = "bold 22px 'Geist Mono', monospace";
   spineCtx.textAlign = "center";
-  spineCtx.fillText(`[ ${book.gsPaperTag} ]`, 128, 120);
+  spineCtx.fillText(`[ ${book.gsPaperTag} ]`, 128, 114);
 
-  // Vertical Title
+  // Vertical Title along spine
   spineCtx.save();
-  spineCtx.translate(128, spineCanvas.height / 2);
+  spineCtx.translate(128, spineCanvas.height / 2 + 10);
   spineCtx.rotate(-Math.PI / 2);
   spineCtx.fillStyle = "#ffffff";
   spineCtx.font = "bold 32px 'Playfair Display', Georgia, serif";
   spineCtx.textAlign = "center";
-  spineCtx.shadowColor = "rgba(0,0,0,0.5)";
+  spineCtx.shadowColor = "rgba(0,0,0,0.6)";
   spineCtx.shadowBlur = 4;
   
-  // Truncate if long
   let displayTitle = book.title;
-  if (displayTitle.length > 30) displayTitle = displayTitle.substring(0, 28) + "...";
+  if (displayTitle.length > 28) displayTitle = displayTitle.substring(0, 26) + "...";
   spineCtx.fillText(displayTitle.toUpperCase(), 0, 8);
   spineCtx.restore();
 
   // Author on spine bottom
   spineCtx.fillStyle = foilColor;
-  spineCtx.font = "italic 20px 'Playfair Display', Georgia, serif";
+  spineCtx.font = "italic 19px 'Playfair Display', Georgia, serif";
   spineCtx.textAlign = "center";
   let displayAuthor = book.author.split(",")[0].replace("Prof. ", "").replace("Dr. ", "");
   if (displayAuthor.length > 18) displayAuthor = displayAuthor.substring(0, 16) + "..";
-  spineCtx.fillText(displayAuthor, 128, spineCanvas.height - 70);
+  spineCtx.fillText(displayAuthor, 128, spineCanvas.height - 68);
 
   // Approaches to IAS Insignia at very bottom
   spineCtx.font = "bold 13px 'Geist Mono', monospace";
-  spineCtx.fillStyle = "rgba(255,255,255,0.7)";
-  spineCtx.fillText("APPROACHES TO IAS", 128, spineCanvas.height - 18);
+  spineCtx.fillStyle = "rgba(255,255,255,0.75)";
+  spineCtx.fillText("APPROACHES TO IAS", 128, spineCanvas.height - 16);
 
   const spineTexture = new THREE.CanvasTexture(spineCanvas);
   spineTexture.colorSpace = THREE.SRGBColorSpace;
 
-  // 2. Front Cover Texture
+  // 2. Front Cover Texture (+X Face)
   const frontCanvas = document.createElement("canvas");
   frontCanvas.width = 768;
   frontCanvas.height = 1024;
   const frontCtx = frontCanvas.getContext("2d")!;
 
-  // Cloth background
   const frontGrad = frontCtx.createLinearGradient(0, 0, frontCanvas.width, frontCanvas.height);
   frontGrad.addColorStop(0, adjustColor(book.clothColor, 15));
   frontGrad.addColorStop(0.5, book.clothColor);
@@ -120,7 +119,6 @@ function createBookTextures(book: BookData): {
   frontCtx.fillStyle = foilColor;
   frontCtx.font = "bold 20px 'Geist Mono', monospace";
   frontCtx.textAlign = "center";
-  frontCtx.letterSpacing = "4px";
   frontCtx.fillText("UPSC CIVIL SERVICES COMPANION LIBRARY", frontCanvas.width / 2, 100);
 
   // Category Banner
@@ -170,7 +168,7 @@ function createBookTextures(book: BookData): {
   const frontTexture = new THREE.CanvasTexture(frontCanvas);
   frontTexture.colorSpace = THREE.SRGBColorSpace;
 
-  // 3. Back Cover Texture
+  // 3. Back Cover Texture (-X Face)
   const backCanvas = document.createElement("canvas");
   backCanvas.width = 768;
   backCanvas.height = 1024;
@@ -207,7 +205,6 @@ function createBookTextures(book: BookData): {
   backCtx.font = "14px 'Geist Mono', monospace";
   wrapText(backCtx, book.revisionTimeBudget, backCanvas.width / 2, 478, backCanvas.width - 200, 20);
 
-  // Approaches to IAS QR / Barcode aesthetic
   backCtx.fillStyle = "rgba(255,255,255,0.9)";
   backCtx.font = "bold 14px 'Geist Mono', monospace";
   backCtx.fillText("OFFICIAL CURATED REPOSITORY · C-IAS 2026", backCanvas.width / 2, backCanvas.height - 100);
@@ -223,7 +220,6 @@ function createBookTextures(book: BookData): {
   pageCtx.fillStyle = "#fcf8ee";
   pageCtx.fillRect(0, 0, 256, 256);
 
-  // Stratified line pattern
   pageCtx.strokeStyle = "rgba(180, 155, 115, 0.35)";
   pageCtx.lineWidth = 1;
   for (let i = 0; i < 256; i += 3) {
@@ -326,8 +322,7 @@ function drawCentralMotif(ctx: CanvasRenderingContext2D, cx: number, cy: number,
   ctx.arc(cx, cy, size + 10, 0, Math.PI * 2);
   ctx.stroke();
 
-  // Inner geometry
-  if (type === "pillar" || type === "temblem") {
+  if (type === "pillar" || type === "emblem") {
     ctx.strokeRect(cx - 30, cy - 45, 60, 90);
     ctx.beginPath();
     ctx.moveTo(cx - 40, cy + 45);
@@ -347,7 +342,6 @@ function drawCentralMotif(ctx: CanvasRenderingContext2D, cx: number, cy: number,
     ctx.arc(cx + 35, cy + 10, 18, 0, Math.PI);
     ctx.stroke();
   } else {
-    // 16-spoke Ashok Chakra inspired
     for (let i = 0; i < 16; i++) {
       const a = (i * Math.PI * 2) / 16;
       ctx.moveTo(cx, cy);
@@ -420,9 +414,9 @@ export default function ThreeBookShelf({
     if (selectedBook) return; // disable shelf scroll in orbit mode
     e.preventDefault();
     const delta = e.deltaX !== 0 ? e.deltaX : e.deltaY;
-    scrollTargetX.current += delta * 0.008;
-    const maxScroll = Math.max(0, (UPSC_BOOKS.length - 4) * 0.65);
-    scrollTargetX.current = Math.max(-0.5, Math.min(maxScroll, scrollTargetX.current));
+    scrollTargetX.current += delta * 0.005;
+    const maxScroll = Math.max(0, (UPSC_BOOKS.length - 4) * 0.28);
+    scrollTargetX.current = Math.max(-0.4, Math.min(maxScroll, scrollTargetX.current));
   }, [selectedBook]);
 
   // Pointer Drag Handlers
@@ -445,10 +439,10 @@ export default function ThreeBookShelf({
       orbitAngle.current.x += dy;
       orbitStart.current = { x: e.clientX, y: e.clientY };
     } else if (isDragging.current) {
-      const dx = (e.clientX - dragStartX.current) * 0.007;
+      const dx = (e.clientX - dragStartX.current) * 0.005;
       scrollTargetX.current = dragStartScroll.current - dx;
-      const maxScroll = Math.max(0, (UPSC_BOOKS.length - 4) * 0.65);
-      scrollTargetX.current = Math.max(-0.5, Math.min(maxScroll, scrollTargetX.current));
+      const maxScroll = Math.max(0, (UPSC_BOOKS.length - 4) * 0.28);
+      scrollTargetX.current = Math.max(-0.4, Math.min(maxScroll, scrollTargetX.current));
     }
   };
 
@@ -471,10 +465,11 @@ export default function ThreeBookShelf({
           if (idx > 0) onSelectBook(UPSC_BOOKS[idx - 1]);
         }
       } else {
+        const maxScroll = Math.max(0, (UPSC_BOOKS.length - 4) * 0.28);
         if (e.key === "ArrowRight") {
-          scrollTargetX.current = Math.min((UPSC_BOOKS.length - 4) * 0.65, scrollTargetX.current + 1.2);
+          scrollTargetX.current = Math.min(maxScroll, scrollTargetX.current + 0.6);
         } else if (e.key === "ArrowLeft") {
-          scrollTargetX.current = Math.max(-0.5, scrollTargetX.current - 1.2);
+          scrollTargetX.current = Math.max(-0.4, scrollTargetX.current - 0.6);
         }
       }
     };
@@ -489,7 +484,8 @@ export default function ThreeBookShelf({
     } else {
       const targetIdx = UPSC_BOOKS.findIndex(b => b.category === activeCategory);
       if (targetIdx !== -1) {
-        scrollTargetX.current = targetIdx * 0.55;
+        // Book spacing is spineThickness (~0.16) + gap (0.10) = ~0.26 units
+        scrollTargetX.current = targetIdx * 0.26;
       }
     }
   }, [activeCategory]);
@@ -507,10 +503,10 @@ export default function ThreeBookShelf({
     sceneRef.current = scene;
     scene.background = new THREE.Color("#fbf7f0"); // Warm editorial cream paper
 
-    // 2. Camera
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 1.35, 4.4);
-    camera.lookAt(0, 0.85, 0);
+    // 2. Camera - Positioned for refined editorial bookshelf view
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+    camera.position.set(0, 0.85, 3.4);
+    camera.lookAt(0, 0.72, 0);
     cameraRef.current = camera;
 
     // 3. Renderer
@@ -520,41 +516,41 @@ export default function ThreeBookShelf({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // 4. Lighting - Warm Editorial Setup
-    const ambientLight = new THREE.AmbientLight(0xfff6ea, 1.2);
+    // 4. Lighting - Warm Studio Setup
+    const ambientLight = new THREE.AmbientLight(0xfff6ea, 1.3);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xffeedb, 0x3d2814, 0.8);
+    const hemiLight = new THREE.HemisphereLight(0xffeedb, 0x3d2814, 0.85);
     hemiLight.position.set(0, 10, 0);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffaed, 2.2);
-    keyLight.position.set(4, 8, 6);
+    const keyLight = new THREE.DirectionalLight(0xfffaed, 2.4);
+    keyLight.position.set(3.5, 7, 5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 2048;
     keyLight.shadow.mapSize.height = 2048;
     keyLight.shadow.camera.near = 0.5;
-    keyLight.shadow.camera.far = 25;
-    keyLight.shadow.camera.left = -10;
-    keyLight.shadow.camera.right = 10;
-    keyLight.shadow.camera.top = 5;
-    keyLight.shadow.camera.bottom = -5;
-    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.camera.far = 20;
+    keyLight.shadow.camera.left = -8;
+    keyLight.shadow.camera.right = 8;
+    keyLight.shadow.camera.top = 4;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0003;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xd9e5ff, 0.7);
-    fillLight.position.set(-6, 3, 4);
+    const fillLight = new THREE.DirectionalLight(0xd9e5ff, 0.65);
+    fillLight.position.set(-5, 2.5, 3.5);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xffebd6, 1.8, 15);
-    rimLight.position.set(0, 3.5, -2.5);
+    const rimLight = new THREE.PointLight(0xffebd6, 1.6, 12);
+    rimLight.position.set(0, 2.8, -2.0);
     scene.add(rimLight);
 
-    // 5. Continuous Walnut Bookshelf
+    // 5. Continuous Solid Walnut Bookshelf
     const shelfGroup = new THREE.Group();
     scene.add(shelfGroup);
 
@@ -576,7 +572,7 @@ export default function ThreeBookShelf({
     const woodTexture = new THREE.CanvasTexture(woodCanvas);
     woodTexture.wrapS = THREE.RepeatWrapping;
     woodTexture.wrapT = THREE.RepeatWrapping;
-    woodTexture.repeat.set(8, 1);
+    woodTexture.repeat.set(12, 1);
 
     const shelfMat = new THREE.MeshStandardMaterial({
       map: woodTexture,
@@ -586,90 +582,87 @@ export default function ThreeBookShelf({
     });
 
     // Main Shelf Plank
-    const totalShelfLength = UPSC_BOOKS.length * 0.75 + 10;
-    const plankGeo = new THREE.BoxGeometry(totalShelfLength, 0.18, 1.8);
+    const totalShelfLength = UPSC_BOOKS.length * 0.45 + 12;
+    const plankGeo = new THREE.BoxGeometry(totalShelfLength, 0.16, 1.6);
     const plankMesh = new THREE.Mesh(plankGeo, shelfMat);
-    plankMesh.position.set(totalShelfLength / 4, -0.09, 0);
+    plankMesh.position.set(totalShelfLength / 4, -0.08, 0);
     plankMesh.receiveShadow = true;
     plankMesh.castShadow = true;
     shelfGroup.add(plankMesh);
 
     // Shelf Back Wall
-    const backWallGeo = new THREE.BoxGeometry(totalShelfLength, 4.5, 0.2);
+    const backWallGeo = new THREE.BoxGeometry(totalShelfLength, 4.0, 0.2);
     const backWallMat = new THREE.MeshStandardMaterial({
-      color: 0x1f140d,
+      color: 0x1d130c,
       roughness: 0.85,
     });
     const backWall = new THREE.Mesh(backWallGeo, backWallMat);
-    backWall.position.set(totalShelfLength / 4, 1.8, -0.85);
+    backWall.position.set(totalShelfLength / 4, 1.7, -0.75);
     backWall.receiveShadow = true;
     shelfGroup.add(backWall);
 
     // Upper Shelf Lip/Trim
-    const upperPlank = new THREE.Mesh(new THREE.BoxGeometry(totalShelfLength, 0.12, 1.8), shelfMat);
-    upperPlank.position.set(totalShelfLength / 4, 2.2, 0);
+    const upperPlank = new THREE.Mesh(new THREE.BoxGeometry(totalShelfLength, 0.12, 1.6), shelfMat);
+    upperPlank.position.set(totalShelfLength / 4, 1.95, 0);
     upperPlank.receiveShadow = true;
     shelfGroup.add(upperPlank);
 
-    // 6. Build 19+ 3D Clothbound Books
+    // 6. Build 19+ Proportional 3D Clothbound Books with Minimum 1cm Gap
     bookMeshesRef.current = [];
-    let currentX = -1.5;
+    
+    // MINIMUM 1CM PHYSICAL GAP BETWEEN BOOKS:
+    // In our 3D world scale where 1.4 units = ~24cm book height, 
+    // 1cm corresponds to ~0.06 units. We set a clean, elegant gap of 0.095 units (~1.6cm).
+    const MINIMUM_BOOK_GAP = 0.095;
+
+    let currentX = -0.8;
 
     UPSC_BOOKS.forEach((book, index) => {
       const { spineTexture, frontTexture, backTexture, pageTexture } = createBookTextures(book);
 
-      // Book Box Geometry: [width, height, depth]
-      // In Three.js standard box:
-      // Index 0: +X (Right) -> Front Cover
-      // Index 1: -X (Left)  -> Back Cover
-      // Index 2: +Y (Top)   -> Top Pages
-      // Index 3: -Y (Bottom)-> Bottom Pages
-      // Index 4: +Z (Front) -> Spine (facing camera)
-      // Index 5: -Z (Back)  -> Fore-edge Pages
+      // Book Dimensions:
+      // spineW (X-axis): 0.11 to 0.22 units (reduced by 40% per user instruction)
+      // bookH  (Y-axis): 1.38 to 1.45 units (vertical height on shelf)
+      // bookD  (Z-axis): 0.92 to 0.95 units (depth into shelf)
+      const spineW = book.spineThickness;
+      const bookH = book.height;
+      const bookD = book.depth;
 
-      const w = book.depth; // width when viewing front
-      const h = book.height;
-      const t = book.spineThickness; // thickness/spine width
+      // Box geometry where:
+      // X = spineW (width of spine facing user)
+      // Y = bookH  (height of book)
+      // Z = bookD  (depth of book going back into shelf)
+      const bookGeo = new THREE.BoxGeometry(spineW, bookH, bookD);
 
-      // Create geometry where Z is spine face
-      const bookGeo = new THREE.BoxGeometry(w, h, t);
-
-      const clothMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        roughness: 0.45,
-        metalness: book.foilType === "gold" ? 0.2 : 0.15,
-      });
-
+      // Material assignment on 6 faces:
+      // Face 0: +X (Right side) -> Front Cover
+      // Face 1: -X (Left side)  -> Back Cover
+      // Face 2: +Y (Top)        -> Top Page Edges
+      // Face 3: -Y (Bottom)     -> Bottom Page Edges
+      // Face 4: +Z (Front)      -> Spine facing viewer on shelf
+      // Face 5: -Z (Back)       -> Fore-edge Pages
       const materials: THREE.Material[] = [
-        new THREE.MeshStandardMaterial({ map: pageTexture, roughness: 0.9 }), // Right (fore-edge)
-        new THREE.MeshStandardMaterial({ map: pageTexture, roughness: 0.9 }), // Left
-        new THREE.MeshStandardMaterial({ map: pageTexture, roughness: 0.9 }), // Top pages
-        new THREE.MeshStandardMaterial({ map: pageTexture, roughness: 0.9 }), // Bottom pages
-        new THREE.MeshStandardMaterial({ map: frontTexture, roughness: 0.4, metalness: 0.25 }), // Front cover (+Z)
-        new THREE.MeshStandardMaterial({ map: backTexture, roughness: 0.45 }), // Back cover (-Z)
-      ];
-
-      // To have the spine face forward on the shelf, we create a book group or rotate the box
-      const bookMesh = new THREE.Mesh(bookGeo, [
         new THREE.MeshStandardMaterial({ map: frontTexture, roughness: 0.4, metalness: 0.2 }), // +X (Front cover)
         new THREE.MeshStandardMaterial({ map: backTexture, roughness: 0.45 }), // -X (Back cover)
         new THREE.MeshStandardMaterial({ map: pageTexture, roughness: 0.9 }), // +Y (Top pages)
         new THREE.MeshStandardMaterial({ map: pageTexture, roughness: 0.9 }), // -Y (Bottom pages)
-        new THREE.MeshStandardMaterial({ map: spineTexture, roughness: 0.35, metalness: 0.3 }), // +Z (Spine facing viewer)
+        new THREE.MeshStandardMaterial({ map: spineTexture, roughness: 0.35, metalness: 0.25 }), // +Z (Spine on shelf)
         new THREE.MeshStandardMaterial({ map: pageTexture, roughness: 0.9 }), // -Z (Fore-edge)
-      ]);
+      ];
 
-      const posX = currentX + t / 2;
-      const posY = h / 2;
+      const bookMesh = new THREE.Mesh(bookGeo, materials);
+
+      const posX = currentX + spineW / 2;
+      const posY = bookH / 2;
       const posZ = 0;
 
       bookMesh.position.set(posX, posY, posZ);
       bookMesh.castShadow = true;
       bookMesh.receiveShadow = true;
 
-      // Subtle realistic book tilt variations on the shelf
-      const slightZRot = (Math.sin(index * 2.3) * 0.015);
-      const slightYRot = (Math.cos(index * 1.7) * 0.02);
+      // Subtle realistic micro-tilt on shelf
+      const slightZRot = (Math.sin(index * 2.3) * 0.012);
+      const slightYRot = (Math.cos(index * 1.7) * 0.015);
       bookMesh.rotation.set(0, slightYRot, slightZRot);
 
       bookMesh.userData = { bookId: book.id, bookData: book, index };
@@ -682,8 +675,8 @@ export default function ThreeBookShelf({
         originRot: new THREE.Euler(0, slightYRot, slightZRot),
       });
 
-      // Advance X for next book with small organic gap
-      currentX += t + 0.045 + (Math.sin(index) > 0.5 ? 0.02 : 0);
+      // Advance X for next book with guaranteed minimum 1cm+ gap
+      currentX += spineW + MINIMUM_BOOK_GAP;
     });
 
     // 7. Raycasting for hover & click
@@ -739,7 +732,7 @@ export default function ThreeBookShelf({
       // Smooth scroll lerp
       scrollCurrentX.current += (scrollTargetX.current - scrollCurrentX.current) * 0.08;
       
-      const maxScroll = Math.max(1, (UPSC_BOOKS.length - 4) * 0.65);
+      const maxScroll = Math.max(0.1, (UPSC_BOOKS.length - 4) * 0.28);
       setScrollProgress(Math.min(1, Math.max(0, scrollCurrentX.current / maxScroll)));
 
       // Animate books
@@ -750,20 +743,21 @@ export default function ThreeBookShelf({
         if (isCurrentSelected) {
           // Pull book forward into center stage for 3D inspection
           const targetPos = new THREE.Vector3(
-            camera.position.x,
-            camera.position.y - 0.1,
-            camera.position.z - 2.0
+            camera.position.x - 0.25,
+            camera.position.y,
+            camera.position.z - 1.75
           );
           mesh.position.lerp(targetPos, 0.08);
 
-          // Apply user orbit rotation
-          mesh.rotation.y = THREE.MathUtils.lerp(mesh.rotation.y, Math.PI / 4 + orbitAngle.current.y, 0.1);
+          // Rotate to display the gorgeous front cover at 45° angle, and respond to user orbit
+          const targetYRot = -Math.PI / 4 + orbitAngle.current.y;
+          mesh.rotation.y = THREE.MathUtils.lerp(mesh.rotation.y, targetYRot, 0.1);
           mesh.rotation.x = THREE.MathUtils.lerp(mesh.rotation.x, orbitAngle.current.x, 0.1);
           mesh.rotation.z = THREE.MathUtils.lerp(mesh.rotation.z, 0, 0.1);
         } else if (selectedBook) {
           // Dim / push other books back when one is inspected
           const shiftedPos = originPos.clone();
-          shiftedPos.z = -0.3;
+          shiftedPos.z = -0.25;
           mesh.position.lerp(shiftedPos, 0.08);
           mesh.rotation.x = THREE.MathUtils.lerp(mesh.rotation.x, originRot.x, 0.1);
           mesh.rotation.y = THREE.MathUtils.lerp(mesh.rotation.y, originRot.y, 0.1);
@@ -772,9 +766,9 @@ export default function ThreeBookShelf({
           // Hover state: lift slightly and tilt forward
           const hoverPos = originPos.clone();
           hoverPos.y += 0.12;
-          hoverPos.z += 0.25;
+          hoverPos.z += 0.22;
           mesh.position.lerp(hoverPos, 0.12);
-          mesh.rotation.x = THREE.MathUtils.lerp(mesh.rotation.x, -0.15, 0.12);
+          mesh.rotation.x = THREE.MathUtils.lerp(mesh.rotation.x, -0.14, 0.12);
         } else {
           // Rest on shelf
           mesh.position.lerp(originPos, 0.08);
@@ -787,7 +781,7 @@ export default function ThreeBookShelf({
       // Update camera X tracking shelf scroll (when not in orbit mode)
       if (!selectedBook) {
         camera.position.x = THREE.MathUtils.lerp(camera.position.x, scrollCurrentX.current, 0.08);
-        camera.lookAt(camera.position.x, 0.85, 0);
+        camera.lookAt(camera.position.x, 0.72, 0);
       }
 
       renderer.render(scene, camera);
