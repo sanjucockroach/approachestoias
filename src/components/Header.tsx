@@ -90,8 +90,37 @@ export default function Header({ setResourcePhase }: HeaderProps) {
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ type: "spring", stiffness: 350, damping: 25 }}
                           style={{ transformOrigin: "top" }}
-                          className="absolute top-full left-0 mt-1 w-60 bg-white/80 backdrop-blur-xl border border-white/60 rounded-lg shadow-[0_8px_32px_rgba(0,0,0,0.08)] py-1.5 z-50 font-sans"
+                          className="absolute top-full left-0 mt-1 w-64 bg-white/95 backdrop-blur-xl border border-white/60 rounded-xl shadow-[0_12px_40px_rgba(0,0,0,0.12)] py-2 z-50 font-sans"
                         >
+                          <div className="px-3 py-1 text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                            Flagship 3D & Interactive
+                          </div>
+                          <button
+                            onClick={() => {
+                              navigate("/bookshelf");
+                              setShowDropdown(false);
+                            }}
+                            className="w-full text-left px-4 py-2 text-slate-800 hover:bg-amber-50/80 hover:text-brand-red font-bold uppercase tracking-wider transition-colors duration-150 flex items-center gap-2.5 cursor-pointer text-[10px]"
+                          >
+                            <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse" />
+                            <span>UPSC 3D Book Shelf</span>
+                          </button>
+                          <button
+                            onClick={() => {
+                              navigate("/metro-map");
+                              setShowDropdown(false);
+                            }}
+                            className="w-full text-left px-4 py-2 text-slate-800 hover:bg-blue-50/80 hover:text-brand-red font-bold uppercase tracking-wider transition-colors duration-150 flex items-center gap-2.5 cursor-pointer text-[10px]"
+                          >
+                            <span className="w-2 h-2 bg-blue-600 rounded-full" />
+                            <span>Syllabus Metro Map</span>
+                          </button>
+
+                          <div className="my-1.5 border-t border-slate-150" />
+                          <div className="px-3 py-1 text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                            Workspaces
+                          </div>
+
                           <button
                             onClick={() => {
                               navigate("/resources");
@@ -133,7 +162,7 @@ export default function Header({ setResourcePhase }: HeaderProps) {
                             }}
                             className="w-full text-left px-4 py-1.5 text-slate-700 hover:bg-slate-50 hover:text-brand-red font-semibold uppercase tracking-wider transition-colors duration-150 flex items-center gap-2 cursor-pointer text-[10px]"
                           >
-                            <span className="w-1.5 h-1.5 bg-brand-red rounded-full animate-pulse" />
+                            <span className="w-1.5 h-1.5 bg-brand-red rounded-full" />
                             <span>Daily Editorial Analysis</span>
                           </button>
                           <button

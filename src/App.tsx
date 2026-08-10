@@ -18,6 +18,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import RefundPolicy from "./pages/RefundPolicy";
 import AdminPanel from "./pages/AdminPanel";
 import ThreeDAtlas from "./pages/ThreeDAtlas";
+import UPSCBookShelfPage from "./pages/UPSCBookShelfPage";
 import { X, Handshake } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import Chatbot from "./components/Chatbot";
@@ -33,7 +34,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [location.pathname]);
 
-  const showHeaderFooter = location.pathname !== "/3d-atlas" && location.pathname !== "/atlas";
+  const showHeaderFooter = 
+    location.pathname !== "/3d-atlas" && 
+    location.pathname !== "/atlas" &&
+    location.pathname !== "/bookshelf" &&
+    location.pathname !== "/book-shelf" &&
+    location.pathname !== "/upsc-bookshelf";
 
   return (
     <ReactLenis root options={{ lerp: 0.08, smoothWheel: true }}>
@@ -78,6 +84,10 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/home" element={<Home />} />
               <Route path="/resources" element={<Resources activePhase={resourcePhase} setActivePhase={setResourcePhase} />} />
+              <Route path="/bookshelf" element={<UPSCBookShelfPage />} />
+              <Route path="/book-shelf" element={<UPSCBookShelfPage />} />
+              <Route path="/upsc-bookshelf" element={<UPSCBookShelfPage />} />
+              <Route path="/metro-map" element={<UPSCMetroMapPage />} />
               <Route path="/pyq-analysis" element={<PYQAnalysisPage />} />
               <Route path="/mains-pyq" element={<MainsPYQAnalysisPage />} />
               <Route path="/mains-approach-answers" element={<MainsApproachAnswersPage />} />
@@ -86,7 +96,6 @@ export default function App() {
               <Route path="/constitution-explorer" element={<ConstitutionExplorerPage />} />
               <Route path="/governance-pioneers" element={<AdministrativePioneersPage />} />
               <Route path="/mythology-ethics" element={<MythologyEthicsPage />} />
-              <Route path="/metro-map" element={<UPSCMetroMapPage />} />
               <Route path="/about" element={<AboutUs />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />

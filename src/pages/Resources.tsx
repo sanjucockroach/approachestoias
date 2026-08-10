@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Compass, Brain, ArrowRight, ArrowLeft, Sparkle, TrendUp, ShieldCheck, ListNumbers, Scales, Trophy, BookOpen, Clock, FileText, MagnifyingGlass, Tag } from "@phosphor-icons/react";
+import { Compass, Brain, ArrowRight, ArrowLeft, Sparkle, TrendUp, ShieldCheck, ListNumbers, Scales, Trophy, BookOpen, Clock, FileText, MagnifyingGlass, Tag, Books, MapTrifold } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import { getEditorials, getBlogs, EditorialItem, BlogItem } from "../data/resourcesDb";
@@ -79,9 +79,145 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
             transition={{ duration: 0.3 }}
             className="space-y-6"
           >
-            <div className="border-b border-slate-200 pb-3 text-center sm:text-left">
+            {/* 1. STANDALONE FEATURED FLAGSHIP INSTRUMENTS */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold text-brand-red bg-brand-red-light px-2.5 py-0.5 rounded-full border border-brand-red/15 uppercase tracking-wider">
+                      Flagship Instruments
+                    </span>
+                    <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest hidden sm:inline">
+                      · Individual Workspaces
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-display font-bold text-navy-950 mt-1">
+                    Featured Interactive Engines
+                  </h2>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                {/* Standalone Card 1: UPSC 3D Book Shelf */}
+                <motion.div 
+                  variants={cardVariants}
+                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                  onMouseMove={handleMouseMove}
+                  onClick={() => navigate("/bookshelf")}
+                  className="spotlight-card shadow-md hover:shadow-xl group transition-all duration-300 cursor-pointer rounded-2xl overflow-hidden border-2 border-brand-red/20 bg-gradient-to-br from-white via-slate-50 to-amber-50/30"
+                  id="featured-bookshelf-card"
+                >
+                  <div className="spotlight-card-inner p-8 flex flex-col justify-between h-full space-y-6">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="w-14 h-14 bg-navy-950 text-amber-400 rounded-2xl flex items-center justify-center shadow-md border border-amber-400/20 group-hover:scale-105 transition-transform">
+                          <Books className="w-8 h-8" />
+                        </div>
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-navy-900 text-white px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5">
+                          <Sparkle className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+                          <span>3D Library · 19 Hardcovers</span>
+                        </span>
+                      </div>
+
+                      <div className="space-y-2">
+                        <span className="text-[10px] font-mono font-bold text-brand-red uppercase tracking-wider block">
+                          The Complete Shelf · Three.js Experience
+                        </span>
+                        <h3 className="text-2xl font-display font-bold text-navy-950 leading-tight">
+                          UPSC 3D Book Shelf
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                          Browse a continuous walnut library of 19+ iconic clothbound UPSC hardcovers (NCERTs, Laxmikanth, Spectrum, G.C. Leong). Pull books forward for detailed 360° orbit inspection, high-yield chapter guides, and direct open-access web links.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 text-[11px] font-mono">
+                        <div className="bg-white/80 p-2 rounded-lg border border-slate-200 text-slate-700 font-semibold flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
+                          <span>360° Orbit View</span>
+                        </div>
+                        <div className="bg-white/80 p-2 rounded-lg border border-slate-200 text-slate-700 font-semibold flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 bg-amber-500 rounded-full" />
+                          <span>High-Yield Lists</span>
+                        </div>
+                        <div className="bg-white/80 p-2 rounded-lg border border-slate-200 text-slate-700 font-semibold flex items-center gap-1.5 col-span-2 sm:col-span-1">
+                          <span className="w-1.5 h-1.5 bg-brand-red rounded-full" />
+                          <span>Free e-NCERTs</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button className="bg-brand-red hover:bg-brand-red-hover text-white text-xs font-bold uppercase tracking-wider py-4 px-6 rounded-xl transition duration-150 flex items-center justify-center gap-2 cursor-pointer w-full shadow-md group-hover:shadow-lg">
+                      <span>Enter 3D Book Shelf</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                </motion.div>
+
+                {/* Standalone Card 2: UPSC Syllabus Metro Map */}
+                <motion.div 
+                  variants={cardVariants}
+                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                  onMouseMove={handleMouseMove}
+                  onClick={() => navigate("/metro-map")}
+                  className="spotlight-card shadow-md hover:shadow-xl group transition-all duration-300 cursor-pointer rounded-2xl overflow-hidden border-2 border-navy-950/10 bg-gradient-to-br from-white via-slate-50 to-blue-50/30"
+                  id="featured-metromap-card"
+                >
+                  <div className="spotlight-card-inner p-8 flex flex-col justify-between h-full space-y-6">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="w-14 h-14 bg-[#171717] text-white rounded-2xl flex items-center justify-center shadow-md border border-slate-700 group-hover:scale-105 transition-transform">
+                          <Compass className="w-8 h-8 text-brand-red" />
+                        </div>
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-full shadow-2xs flex items-center gap-1.5">
+                          <MapTrifold className="w-3.5 h-3.5 text-brand-red" />
+                          <span>Interactive Syllabus Atlas</span>
+                        </span>
+                      </div>
+
+                      <div className="space-y-2">
+                        <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider block">
+                          Visual Command Center · Network Graph
+                        </span>
+                        <h3 className="text-2xl font-display font-bold text-navy-950 leading-tight">
+                          UPSC Syllabus Metro Map
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                          An interactive transit network mapping every syllabus station to microthemes, official sources, exam priorities, and cognitive MCQ traps. Never read blindly again without structural navigation.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 text-[11px] font-mono">
+                        <div className="bg-white/80 p-2 rounded-lg border border-slate-200 text-slate-700 font-semibold flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
+                          <span>Station Jumper</span>
+                        </div>
+                        <div className="bg-white/80 p-2 rounded-lg border border-slate-200 text-slate-700 font-semibold flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 bg-purple-500 rounded-full" />
+                          <span>MCQ Trap Maps</span>
+                        </div>
+                        <div className="bg-white/80 p-2 rounded-lg border border-slate-200 text-slate-700 font-semibold flex items-center gap-1.5 col-span-2 sm:col-span-1">
+                          <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
+                          <span>Micro-Checklists</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button className="bg-[#171717] hover:bg-black text-white text-xs font-bold uppercase tracking-wider py-4 px-6 rounded-xl transition duration-150 flex items-center justify-center gap-2 cursor-pointer w-full shadow-md group-hover:shadow-lg">
+                      <span>Launch Syllabus Metro Map</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                </motion.div>
+
+              </div>
+            </div>
+
+            {/* 2. SYSTEM WORKSPACES SECTION */}
+            <div className="border-b border-slate-200 pb-3 pt-6 text-center sm:text-left">
               <h2 className="text-sm font-mono font-bold text-slate-400 uppercase tracking-widest">
-                System Workspaces
+                Curated System Workspaces
               </h2>
             </div>
 
