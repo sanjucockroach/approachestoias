@@ -16,6 +16,7 @@ export default function Header({ setResourcePhase }: HeaderProps) {
 
   // Helper to extract the active page from the pathname
   const activePage = location.pathname.split("/")[1] || "home";
+  const isKAS = location.pathname.startsWith("/kas") || window.location.hostname.startsWith("kas.");
 
   const navItems = [
     { id: "home", label: "Home", icon: Compass },
@@ -32,7 +33,7 @@ export default function Header({ setResourcePhase }: HeaderProps) {
           {/* Logo Brand */}
           <div 
             onClick={() => {
-              navigate("/");
+              navigate(isKAS ? "/kas" : "/");
               setIsMobileMenuOpen(false);
             }} 
             className="flex items-center space-x-3 cursor-pointer group"
@@ -43,12 +44,43 @@ export default function Header({ setResourcePhase }: HeaderProps) {
             </div>
             <div>
               <span className="font-display font-bold text-xl sm:text-2xl tracking-tight text-navy-950 block leading-none">
-                Approaches to IAS
+                {isKAS ? "Approaches to KAS" : "Approaches to IAS"}
               </span>
               <span className="text-[9px] font-mono text-slate-400 uppercase tracking-widest block mt-0.5">
-                UPSC and Beyond
+                {isKAS ? "KPSC & Karnataka Services" : "UPSC and Beyond"}
               </span>
             </div>
+          </div>
+
+          {/* Segment Switcher Toggle [ UPSC | KAS ] */}
+          <div className="hidden lg:flex items-center p-1 bg-slate-100/90 border border-slate-200/80 rounded-xl text-[11px] font-mono font-bold tracking-wider select-none shadow-2xs">
+            <button
+              onClick={() => {
+                navigate("/");
+                setIsMobileMenuOpen(false);
+              }}
+              className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                !isKAS 
+                  ? "bg-navy-950 text-white shadow-xs font-bold" 
+                  : "text-slate-500 hover:text-navy-950 hover:bg-slate-200/60 font-medium"
+              }`}
+            >
+              <span>🏛️ UPSC Engine</span>
+            </button>
+            <button
+              onClick={() => {
+                navigate("/kas");
+                setIsMobileMenuOpen(false);
+              }}
+              className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                isKAS 
+                  ? "bg-brand-red text-white shadow-xs font-bold" 
+                  : "text-slate-500 hover:text-brand-red hover:bg-slate-200/60 font-medium"
+              }`}
+            >
+              <span className="text-amber-300">⚜️</span>
+              <span>KAS Engine</span>
+            </button>
           </div>
 
           {/* Desktop Navigation */}
@@ -235,7 +267,36 @@ export default function Header({ setResourcePhase }: HeaderProps) {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden border-t border-slate-100 bg-white shadow-lg overflow-hidden absolute w-full left-0 top-full"
           >
-            <div className="flex flex-col py-4 px-4 space-y-2">
+            <div className="flex flex-col py-4 px-4 space-y-3">
+              {/* Mobile Segment Switcher */}
+              <div className="flex items-center p-1 bg-slate-100 border border-slate-200 rounded-xl text-xs font-mono font-bold tracking-wider select-none mb-2">
+                <button
+                  onClick={() => {
+                    navigate("/");
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`flex-1 py-2 rounded-lg transition-all text-center ${
+                    !isKAS 
+                      ? "bg-navy-950 text-white shadow-xs" 
+                      : "text-slate-600 hover:bg-slate-200/60"
+                  }`}
+                >
+                  🏛️ UPSC Engine
+                </button>
+                <button
+                  onClick={() => {
+                    navigate("/kas");
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`flex-1 py-2 rounded-lg transition-all text-center ${
+                    isKAS 
+                      ? "bg-brand-red text-white shadow-xs" 
+                      : "text-slate-600 hover:bg-slate-200/60"
+                  }`}
+                >
+                  ⚜️ KAS Engine
+                </button>
+              </div>
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activePage === item.id;

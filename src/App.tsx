@@ -19,6 +19,7 @@ import RefundPolicy from "./pages/RefundPolicy";
 import AdminPanel from "./pages/AdminPanel";
 import ThreeDAtlas from "./pages/ThreeDAtlas";
 import UPSCBookShelfPage from "./pages/UPSCBookShelfPage";
+import KASHome from "./pages/KASHome";
 import { X, Handshake } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import Chatbot from "./components/Chatbot";
@@ -81,8 +82,10 @@ export default function App() {
             transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
           >
             <Routes location={location}>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={window.location.hostname.startsWith("kas.") ? <KASHome /> : <Home />} />
               <Route path="/home" element={<Home />} />
+              <Route path="/kas" element={<KASHome />} />
+              <Route path="/kas-home" element={<KASHome />} />
               <Route path="/resources" element={<Resources activePhase={resourcePhase} setActivePhase={setResourcePhase} />} />
               <Route path="/bookshelf" element={<UPSCBookShelfPage />} />
               <Route path="/book-shelf" element={<UPSCBookShelfPage />} />
