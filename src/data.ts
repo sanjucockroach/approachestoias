@@ -59,10 +59,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Sanjeeva Reddy",
-    role: "CTO",
-    bio: "A tech lead dedicated to engineering seamless learning workspaces and resilient cognitive tools. The Architect ensures that the platform delivers high-speed, interactive syllabus mapping and analytical workspaces for aspirants.",
+    role: "UPSC Research Analyst and Head of Content",
+    bio: "A dedicated research lead specializing in UPSC & KPSC syllabus mapping, exam trend analysis, and high-yield content strategy. Ensures that all learning resources, past year question breakdowns, and analytical workspaces deliver unmatched clarity and precision for civil services aspirants.",
     yearsOfStruggle: 3,
-    specialization: "Tech Architecture | Platform Operations"
+    specialization: "Syllabus Research | PYQ Analytics | Content Strategy"
   },
   {
     name: "Riya P Kabadi",
