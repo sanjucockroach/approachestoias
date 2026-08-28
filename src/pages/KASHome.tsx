@@ -6,8 +6,13 @@ import {
   CaretDown, CaretUp, MagnifyingGlass, ShieldCheck, FileText, 
   Trophy, Brain, Star, ListNumbers, Scales, GraduationCap, MapTrifold, Globe
 } from "@phosphor-icons/react";
+import gs1Cover from "../../assets/kas/gs1_cover.jpg";
+import gs2Cover from "../../assets/kas/gs2_cover.jpg";
+import gs3Cover from "../../assets/kas/gs3_cover.jpg";
+import gs4Cover from "../../assets/kas/gs4_cover.png";
+import essayCover from "../../assets/kas/essay_cover.png";
 
-// The 5 Exclusive Product Showcases
+// The Exclusive Product Showcases
 interface KASProduct {
   id: string;
   title: string;
@@ -18,6 +23,7 @@ interface KASProduct {
   kannadaDescription: string;
   badge: string;
   badgeColor: string;
+  coverImage: string;
   features: string[];
   kannadaFeatures: string[];
   ctaLabel: string;
@@ -35,6 +41,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     kannadaDescription: "ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಇತಿಹಾಸ, ಸಾಂಸ್ಕೃತಿಕ ಪರಂಪರೆ,ಸಾಮಾಜಿಕ-ರಾಜಕೀಯ ಪ್ರಕ್ರಿಯೆಗಳು ಹಾಗೂ ಕರ್ನಾಟಕದ ಅರ್ಥವ್ಯವಸ್ಥೆಯ ಸಮಗ್ರ ಅಧ್ಯಯನ ವಸ್ತು.",
     badge: "GS1 Core Notes",
     badgeColor: "bg-amber-500 text-white",
+    coverImage: gs1Cover,
     features: [
       "Kadambas to Vijayanagara & Freedom Movement in Karnataka (Unit 3 & 4)",
       "Post-Independence Consolidation & Backward Class Reports (Havanur, Venkataswamy, Chinnappa Reddy)",
@@ -60,6 +67,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     kannadaDescription: "ವಿಶ್ವ, ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಭೂಗೋಳ, ಭಾರತೀಯ ಸಂವಿಧಾನದ ಪ್ರಮುಖ ತಿದ್ದುಪಡಿಗಳು, ಸಾರ್ವಜನಿಕ ಆಡಳಿತ ಹಾಗೂ ಅಂತರರಾಷ್ಟ್ರೀಯ ಸಂಬಂಧಗಳು.",
     badge: "GS2 Governance Notes",
     badgeColor: "bg-blue-600 text-white",
+    coverImage: gs2Cover,
     features: [
       "Physiographic Divisions & Agro-Climatic Zones of Karnataka",
       "Article 371J Special Provisions for Kalyana-Karnataka Region",
@@ -85,6 +93,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     kannadaDescription: "ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ, ಬಾಹ್ಯಾಕಾಶ ವಿಜ್ಞಾನ, ಕೃಷಿ ಮತ್ತು ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ (ರೇಷ್ಮೆ ಬೆಳೆ, ಕೆಎಂಎಫ್), ಹಾಗೂ ಪಶ್ಚಿಮ ಘಟ್ಟಗಳ ಪರಿಸರ ಮತ್ತು ಜೀವವೈವಿಧ್ಯತೆ.",
     badge: "GS3 S&T Notes",
     badgeColor: "bg-emerald-600 text-white",
+    coverImage: gs3Cover,
     features: [
       "Karnataka IT Policy, E-Governance & Digital Divide Prevention",
       "Horticulture & Sericulture Systems in Karnataka Economy",
@@ -110,6 +119,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     kannadaDescription: "ಸಾರ್ವಜನಿಕ ಆಡಳಿತದಲ್ಲಿ ನೀತಿಶಾಸ್ತ್ರ, ಮಾನವ ಮೌಲ್ಯಗಳು, ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ತತ್ವಜ್ಞಾನಿಗಳು ಹಾಗೂ ಆಡಳಿತಾತ್ಮಕ ಕೇಸ್ ಸ್ಟಡಿಗಳು.",
     badge: "GS4 Ethics Notes",
     badgeColor: "bg-purple-600 text-white",
+    coverImage: gs4Cover,
     features: [
       "Philosophical Basis of Governance & Lessons from Indian Reformers",
       "Probity in Public Service, RTI, Code of Conduct & Citizen Charters",
@@ -126,6 +136,32 @@ const KAS_PRODUCTS: KASProduct[] = [
     kannadaCtaLabel: "ಜಿಎಸ್-೪ ಟಿಪ್ಪಣಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
   },
   {
+    id: "kas-mains-essay",
+    title: "KPSC MAINS ESSAY Notes",
+    kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಪ್ರಬಂಧ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶಿ ಗ್ರಂಥ",
+    tag: "Paper I · National, International & State Essay Master Toolkit",
+    kannadaTag: "ರಾಷ್ಟ್ರೀಯ, ಅಂತರರಾಷ್ಟ್ರೀಯ ಮತ್ತು ರಾಜ್ಯ ಮಟ್ಟದ ಪ್ರಬಂಧಗಳು",
+    description: "Complete Essay Architecture for Section A (International/National Importance) and Section B (State/Local Karnataka Importance) with 12 Philosophical Themes, Multi-Dimensional Frameworks, Opening Hooks & Value Toolkits.",
+    kannadaDescription: "ವಿಭಾಗ ಎ (ರಾಷ್ಟ್ರೀಯ/ಅಂತರರಾಷ್ಟ್ರೀಯ) ಮತ್ತು ವಿಭಾಗ ಬಿ (ಕರ್ನಾಟಕ ರಾಜ್ಯ ವಿಷಯಗಳು) ಪ್ರಬಂಧಗಳ ರಚನೆ, ತತ್ವಶಾಸ್ತ್ರ ಮತ್ತು ಮೌಲ್ಯವರ್ಧನೆ ಟಿಪ್ಪಣಿಗಳು.",
+    badge: "Paper I Essay Manual",
+    badgeColor: "bg-red-600 text-white",
+    coverImage: essayCover,
+    features: [
+      "Two Essays Architecture (Section A: National & Section B: Karnataka)",
+      "12 Philosophical & Contemporary Themes with Opening Hooks",
+      "Multi-Dimensional Frameworks (Historical, Social, Ethical, Economic)",
+      "Kannada & English Side-by-Side Value Addition & Quotations"
+    ],
+    kannadaFeatures: [
+      "ಎರಡು ಪ್ರಬಂಧಗಳ ಮಾದರಿ ರಚನೆ (ವಿಭಾಗ ಎ: ರಾಷ್ಟ್ರೀಯ ಹಾಗೂ ವಿಭಾಗ ಬಿ: ರಾಜ್ಯ)",
+      "೧೨ ತತ್ವಶಾಸ್ತ್ರ ಮತ್ತು ಸಮಕಾಲೀನ ವಿಷಯಗಳ ಆರಂಭಿಕ ಉಲ್ಲೇಖಗಳು",
+      "ಬಹುಮಾನದ ಚೌಕಟ್ಟುಗಳು (ಸಾಮಾಜಿಕ, ರಾಜಕೀಯ, ಆರ್ಥಿಕ, ನೀತಿಶಾಸ್ತ್ರ)",
+      "ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಉಲ್ಲೇಖಗಳು ಹಾಗೂ ಮೌಲ್ಯವರ್ಧಿತ ಮಾಹಿತಿ"
+    ],
+    ctaLabel: "Access Essay Master Manual",
+    kannadaCtaLabel: "ಪ್ರಬಂಧ ಮಾರ್ಗದರ್ಶಿ ವೀಕ್ಷಿಸಿ"
+  },
+  {
     id: "kas-test-series",
     title: "KPSC TEST SERIES (200 Tests, 20,000 Questions)",
     kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಸಮಗ್ರ ಮಾದರಿ ಪರೀಕ್ಷಾ ಸರಣಿ (೨೦೦ ಪರೀಕ್ಷೆಗಳು, ೨೦,೦೦೦ ಪ್ರಶ್ನೆಗಳು)",
@@ -135,6 +171,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     kannadaDescription: "೧೦೦ ಪರೀಕ್ಷೆಗಳು / ೧೦,೦೦೦ ಕೆಪಿಎಸ್‌ಸಿ ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ೧೦೦ ಪರೀಕ್ಷೆಗಳು / ೧೦,೦೦೦ ಪರೀಕ್ಷಾ ಸರಣಿ ಪ್ರಶ್ನೆಗಳು.",
     badge: "Flagship Test Engine",
     badgeColor: "bg-brand-red text-white font-bold",
+    coverImage: gs1Cover,
     features: [
       "100 Tests (10,000 Questions) — KPSC Past Year Questions (PYQs)",
       "100 Tests (10,000 Questions) — KPSC Prelims Test Series Mocks",
@@ -284,28 +321,38 @@ export default function KASHome() {
           </p>
         </div>
 
-        {/* 5 Product Cards Grid */}
+        {/* Product Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {KAS_PRODUCTS.map((prod, idx) => (
             <motion.div
               key={prod.id}
               whileHover={{ y: -6 }}
-              className={`rounded-2xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative ${
+              className={`rounded-2xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative group ${
                 prod.id === "kas-test-series" ? "lg:col-span-2 border-2 border-brand-red/30 bg-gradient-to-br from-white via-slate-50 to-amber-50/40" : ""
               }`}
             >
-              <div className="p-7 space-y-5">
-                
-                {/* Badge & Tag */}
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs ${prod.badgeColor}`}>
+              {/* Top 3D Book Cover Display */}
+              <div className="relative h-64 sm:h-72 bg-gradient-to-b from-slate-100 via-slate-50 to-amber-50/20 p-6 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
+                <div className="absolute inset-0 bg-radial from-transparent to-slate-900/5 pointer-events-none" />
+                <img 
+                  src={prod.coverImage} 
+                  alt={prod.title} 
+                  className="h-full max-w-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
+                />
+                <div className="absolute top-4 left-4 z-10">
+                  <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md ${prod.badgeColor}`}>
                     {prod.badge}
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">
+                </div>
+                <div className="absolute top-4 right-4 z-10">
+                  <span className="text-[10px] font-mono font-bold text-slate-500 bg-white/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-slate-200 uppercase shadow-2xs">
                     Product #{idx + 1}
                   </span>
                 </div>
+              </div>
 
+              <div className="p-7 space-y-5">
+                
                 {/* Title & Subtitle */}
                 <div className="space-y-1.5">
                   <h3 className="text-xl font-display font-bold text-navy-950 leading-snug">
@@ -587,6 +634,16 @@ export default function KASHome() {
 
               {openAccordion === "mains-essay" && (
                 <div className="p-8 border-t border-slate-200 space-y-4 text-base sm:text-lg text-slate-800 leading-relaxed bg-white font-sans">
+                  {/* Book Mockup Preview Header */}
+                  <div className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-red-50/60 rounded-2xl border border-red-200/80 mb-6">
+                    <img src={essayCover} alt="KAS Essay Manual" className="h-44 sm:h-52 object-contain drop-shadow-xl shrink-0" />
+                    <div className="space-y-2 text-center sm:text-left">
+                      <span className="text-xs font-mono font-bold text-red-700 uppercase tracking-widest bg-white px-3 py-1 rounded-md border border-red-200 shadow-2xs inline-block">Official KAS Hardcover Manual</span>
+                      <h5 className="text-xl sm:text-2xl font-bold text-navy-950 font-display">General Studies Essay Hardcover Master Edition</h5>
+                      <p className="text-sm text-slate-600 leading-relaxed">Comprehensive manual for Section A (National/International) & Section B (State Karnataka) Essays with 12 Philosophical Themes & Value Toolkits.</p>
+                    </div>
+                  </div>
+
                   <p className="font-semibold text-navy-950">Two Essays (in Kannada/English Language) 125 marks each</p>
                   <div className="p-5 bg-slate-50 rounded-xl border border-slate-200">
                     <strong>Essay – 1:</strong> Topics of International / National Importance
@@ -617,6 +674,16 @@ export default function KASHome() {
 
               {openAccordion === "mains-gs1" && (
                 <div className="p-8 border-t border-slate-200 space-y-8 text-base sm:text-lg text-slate-800 leading-relaxed bg-white font-sans">
+                  
+                  {/* Book Mockup Preview Header */}
+                  <div className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-amber-50/60 rounded-2xl border border-amber-200/80 mb-6">
+                    <img src={gs1Cover} alt="KAS GS1 Book Manual" className="h-44 sm:h-52 object-contain drop-shadow-xl shrink-0" />
+                    <div className="space-y-2 text-center sm:text-left">
+                      <span className="text-xs font-mono font-bold text-amber-700 uppercase tracking-widest bg-white px-3 py-1 rounded-md border border-amber-200 shadow-2xs inline-block">Official KAS Hardcover Manual</span>
+                      <h5 className="text-xl sm:text-2xl font-bold text-navy-950 font-display">General Studies Paper 1 Hardcover Edition</h5>
+                      <p className="text-sm text-slate-600 leading-relaxed">Full analytical coverage of History & Culture of India & Karnataka, Social & Political Perspectives, and Karnataka Economy & Planning.</p>
+                    </div>
+                  </div>
                   
                   {/* Section I */}
                   <div className="space-y-4">
@@ -761,6 +828,16 @@ export default function KASHome() {
               {openAccordion === "mains-gs2" && (
                 <div className="p-8 border-t border-slate-200 space-y-8 text-base sm:text-lg text-slate-800 leading-relaxed bg-white font-sans">
                   
+                  {/* Book Mockup Preview Header */}
+                  <div className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-blue-50/60 rounded-2xl border border-blue-200/80 mb-6">
+                    <img src={gs2Cover} alt="KAS GS2 Book Manual" className="h-44 sm:h-52 object-contain drop-shadow-xl shrink-0" />
+                    <div className="space-y-2 text-center sm:text-left">
+                      <span className="text-xs font-mono font-bold text-blue-700 uppercase tracking-widest bg-white px-3 py-1 rounded-md border border-blue-200 shadow-2xs inline-block">Official KAS Hardcover Manual</span>
+                      <h5 className="text-xl sm:text-2xl font-bold text-navy-950 font-display">General Studies Paper 2 Hardcover Edition</h5>
+                      <p className="text-sm text-slate-600 leading-relaxed">Master Physical Geography, Indian Constitution, Article 371J, Public Administration, POSDCORB, Sakala & International Relations.</p>
+                    </div>
+                  </div>
+
                   <div className="space-y-4">
                     <h5 className="text-lg sm:text-xl font-bold text-navy-950 uppercase border-b-2 border-blue-500 pb-2">
                       Section I - Physical Features and Natural Resources
@@ -868,6 +945,16 @@ export default function KASHome() {
               {openAccordion === "mains-gs3" && (
                 <div className="p-8 border-t border-slate-200 space-y-8 text-base sm:text-lg text-slate-800 leading-relaxed bg-white font-sans">
                   
+                  {/* Book Mockup Preview Header */}
+                  <div className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-emerald-50/60 rounded-2xl border border-emerald-200/80 mb-6">
+                    <img src={gs3Cover} alt="KAS GS3 Book Manual" className="h-44 sm:h-52 object-contain drop-shadow-xl shrink-0" />
+                    <div className="space-y-2 text-center sm:text-left">
+                      <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-widest bg-white px-3 py-1 rounded-md border border-emerald-200 shadow-2xs inline-block">Official KAS Hardcover Manual</span>
+                      <h5 className="text-xl sm:text-2xl font-bold text-navy-950 font-display">General Studies Paper 3 Hardcover Edition</h5>
+                      <p className="text-sm text-slate-600 leading-relaxed">Science & Tech, IT & Space Technologies, Agriculture & Bio-Tech in Karnataka, and Western Ghats Biodiversity Conservation.</p>
+                    </div>
+                  </div>
+
                   <div className="space-y-4">
                     <h5 className="text-lg sm:text-xl font-bold text-navy-950 uppercase border-b-2 border-emerald-500 pb-2">
                       Section-I: Role and Impact of Science and Technology in Development of Indian, Information Technology in Public Domain
@@ -980,6 +1067,16 @@ export default function KASHome() {
 
               {openAccordion === "mains-gs4" && (
                 <div className="p-8 border-t border-slate-200 space-y-6 text-base sm:text-lg text-slate-800 leading-relaxed bg-white font-sans">
+                  
+                  {/* Book Mockup Preview Header */}
+                  <div className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-purple-50/60 rounded-2xl border border-purple-200/80 mb-6">
+                    <img src={gs4Cover} alt="KAS GS4 Book Manual" className="h-44 sm:h-52 object-contain drop-shadow-xl shrink-0" />
+                    <div className="space-y-2 text-center sm:text-left">
+                      <span className="text-xs font-mono font-bold text-purple-700 uppercase tracking-widest bg-white px-3 py-1 rounded-md border border-purple-200 shadow-2xs inline-block">Official KAS Hardcover Manual</span>
+                      <h5 className="text-xl sm:text-2xl font-bold text-navy-950 font-display">General Studies Paper 4 Hardcover Edition</h5>
+                      <p className="text-sm text-slate-600 leading-relaxed">Ethics, Integrity, Aptitude, Moral Thinkers of Karnataka & India, Public Service Probity, and Applied Case Studies.</p>
+                    </div>
+                  </div>
                   
                   <div className="space-y-3">
                     <h5 className="text-lg sm:text-xl font-bold text-navy-950 uppercase border-b-2 border-purple-500 pb-2">
