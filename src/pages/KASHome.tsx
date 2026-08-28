@@ -11,10 +11,13 @@ import gs2Cover from "../../assets/kas/gs2_cover.jpg";
 import gs3Cover from "../../assets/kas/gs3_cover.jpg";
 import gs4Cover from "../../assets/kas/gs4_cover.png";
 import essayCover from "../../assets/kas/essay_cover.png";
+import pyq10kCover from "../../assets/kas/pyq_10k_cover.jpg";
+import testSeries10kCover from "../../assets/kas/test_series_10k_cover.jpg";
 
 // The Exclusive Product Showcases
 interface KASProduct {
   id: string;
+  type: "book" | "test-series";
   title: string;
   kannadaTitle: string;
   tag: string;
@@ -26,13 +29,16 @@ interface KASProduct {
   coverImage: string;
   features: string[];
   kannadaFeatures: string[];
-  ctaLabel: string;
-  kannadaCtaLabel: string;
+  primaryCtaLabel: string;
+  kannadaPrimaryCtaLabel: string;
+  secondaryCtaLabel: string;
+  kannadaSecondaryCtaLabel: string;
 }
 
 const KAS_PRODUCTS: KASProduct[] = [
   {
     id: "kas-mains-gs1",
+    type: "book",
     title: "KPSC MAINS GS1 Notes",
     kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್-೧ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶಿ ಟಿಪ್ಪಣಿಗಳು",
     tag: "GS Paper I · History, Society & Economy",
@@ -54,11 +60,14 @@ const KAS_PRODUCTS: KASProduct[] = [
       "ಕರ್ನಾಟಕ ಅರ್ಥವ್ಯವಸ್ಥೆ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಅಸಮತೋಲನ (ನಂಜುಂಡಪ್ಪ ಸಮಿತಿ ವರದಿ)",
       "ಅಂಕಿಅಂಶಗಳ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಗಣಿತ ಸಮಸ್ಯೆಗಳು"
     ],
-    ctaLabel: "Access GS1 Notes Blueprint",
-    kannadaCtaLabel: "ಜಿಎಸ್-೧ ಟಿಪ್ಪಣಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
+    primaryCtaLabel: "Access Now",
+    kannadaPrimaryCtaLabel: "ಪ್ರವೇಶಿಸಿ",
+    secondaryCtaLabel: "Sample Notes",
+    kannadaSecondaryCtaLabel: "ಮಾದರಿ ಟಿಪ್ಪಣಿಗಳು"
   },
   {
     id: "kas-mains-gs2",
+    type: "book",
     title: "KPSC MAINS GS2 Notes",
     kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್-೨ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶಿ ಟಿಪ್ಪಣಿಗಳು",
     tag: "GS Paper II · Geography, Constitution & Public Admin",
@@ -80,11 +89,14 @@ const KAS_PRODUCTS: KASProduct[] = [
       "ಸಾರ್ವಜನಿಕ ಆಡಳಿತ ತತ್ವಗಳು ಮತ್ತು ನಿರ್ವಹಣಾ ತಂತ್ರಜ್ಞಾನಗಳು",
       "ಕರ್ನಾಟಕ ಸಕಾಲ ಕಾಯ್ದೆ ೨೦೧೧ ಮತ್ತು ಲೋಕಾಯುಕ್ತ ಆಡಳಿತ ಸುಧಾರಣೆಗಳು"
     ],
-    ctaLabel: "Access GS2 Notes Blueprint",
-    kannadaCtaLabel: "ಜಿಎಸ್-೨ ಟಿಪ್ಪಣಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
+    primaryCtaLabel: "Access Now",
+    kannadaPrimaryCtaLabel: "ಪ್ರವೇಶಿಸಿ",
+    secondaryCtaLabel: "Sample Notes",
+    kannadaSecondaryCtaLabel: "ಮಾದರಿ ಟಿಪ್ಪಣಿಗಳು"
   },
   {
     id: "kas-mains-gs3",
+    type: "book",
     title: "KPSC MAINS GS3 Notes",
     kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್-೩ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶಿ ಟಿಪ್ಪಣಿಗಳು",
     tag: "GS Paper III · Science, Agriculture & Environment",
@@ -106,11 +118,14 @@ const KAS_PRODUCTS: KASProduct[] = [
       "ಪಶ್ಚಿಮ ಘಟ್ಟಗಳ ಜೀವವೈವಿಧ್ಯ ತಾಣಗಳು ಮತ್ತು ದುರಂತ ನಿರ್ವಹಣೆ",
       "ಪುನರುತ್ಪಾದನೀಯ ಇಂಧನ ಸಂಪನ್ಮೂಲಗಳು (ಸೌರ, ಪವನ ಮತ್ತು ಜಲವಿದ್ಯುತ್)"
     ],
-    ctaLabel: "Access GS3 Notes Blueprint",
-    kannadaCtaLabel: "ಜಿಎಸ್-೩ ಟಿಪ್ಪಣಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
+    primaryCtaLabel: "Access Now",
+    kannadaPrimaryCtaLabel: "ಪ್ರವೇಶಿಸಿ",
+    secondaryCtaLabel: "Sample Notes",
+    kannadaSecondaryCtaLabel: "ಮಾದರಿ ಟಿಪ್ಪಣಿಗಳು"
   },
   {
     id: "kas-mains-gs4",
+    type: "book",
     title: "KPSC MAINS GS4 Notes",
     kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್-೪ ನೀತಿಶಾಸ್ತ್ರ ಮತ್ತು ಮನೋಭಾವ",
     tag: "GS Paper IV · Ethics, Integrity & Aptitude",
@@ -132,11 +147,14 @@ const KAS_PRODUCTS: KASProduct[] = [
       "ಭಾವನಾತ್ಮಕ ಬುದ್ಧಿವಂತಿಕೆ ಮತ್ತು ಆಡಳಿತಾತ್ಮಕ ನಿರ್ಧಾರ ಕೈಗೊಳ್ಳುವಿಕೆ",
       "ಕೆಪಿಎಸ್‌ಸಿ ಪ್ರಾಯೋಗಿಕ ಕೇಸ್ ಸ್ಟಡಿಗಳ ಉತ್ತರ ರಚನಾ ಮಾದರಿ"
     ],
-    ctaLabel: "Access GS4 Notes Blueprint",
-    kannadaCtaLabel: "ಜಿಎಸ್-೪ ಟಿಪ್ಪಣಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
+    primaryCtaLabel: "Access Now",
+    kannadaPrimaryCtaLabel: "ಪ್ರವೇಶಿಸಿ",
+    secondaryCtaLabel: "Sample Notes",
+    kannadaSecondaryCtaLabel: "ಮಾದರಿ ಟಿಪ್ಪಣಿಗಳು"
   },
   {
     id: "kas-mains-essay",
+    type: "book",
     title: "KPSC MAINS ESSAY Notes",
     kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಪ್ರಬಂಧ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶಿ ಗ್ರಂಥ",
     tag: "Paper I · National, International & State Essay Master Toolkit",
@@ -158,40 +176,77 @@ const KAS_PRODUCTS: KASProduct[] = [
       "ಬಹುಮಾನದ ಚೌಕಟ್ಟುಗಳು (ಸಾಮಾಜಿಕ, ರಾಜಕೀಯ, ಆರ್ಥಿಕ, ನೀತಿಶಾಸ್ತ್ರ)",
       "ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಉಲ್ಲೇಖಗಳು ಹಾಗೂ ಮೌಲ್ಯವರ್ಧಿತ ಮಾಹಿತಿ"
     ],
-    ctaLabel: "Access Essay Master Manual",
-    kannadaCtaLabel: "ಪ್ರಬಂಧ ಮಾರ್ಗದರ್ಶಿ ವೀಕ್ಷಿಸಿ"
+    primaryCtaLabel: "Access Now",
+    kannadaPrimaryCtaLabel: "ಪ್ರವೇಶಿಸಿ",
+    secondaryCtaLabel: "Sample Notes",
+    kannadaSecondaryCtaLabel: "ಮಾದರಿ ಟಿಪ್ಪಣಿಗಳು"
   },
   {
-    id: "kas-test-series",
-    title: "KPSC TEST SERIES (200 Tests, 20,000 Questions)",
-    kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಸಮಗ್ರ ಮಾದರಿ ಪರೀಕ್ಷಾ ಸರಣಿ (೨೦೦ ಪರೀಕ್ಷೆಗಳು, ೨೦,೦೦೦ ಪ್ರಶ್ನೆಗಳು)",
-    tag: "Flagship Prelims & Mains Diagnostic Engine",
-    kannadaTag: "ಪೂರ್ವಭಾವಿ ಮತ್ತು ಮುಖ್ಯ ಪರೀಕ್ಷೆಗಳ ಪ್ರಶ್ನೋತ್ತರ ಸರಣಿ",
-    description: "Combines 100 Tests / 10,000 Questions of KPSC PYQs and 100 Tests / 10,000 Questions of KPSC Prelims Test Series mapped to KPSC Prelims & Mains GS1-GS4 with bilingual explanations.",
-    kannadaDescription: "೧೦೦ ಪರೀಕ್ಷೆಗಳು / ೧೦,೦೦೦ ಕೆಪಿಎಸ್‌ಸಿ ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ೧೦೦ ಪರೀಕ್ಷೆಗಳು / ೧೦,೦೦೦ ಪರೀಕ್ಷಾ ಸರಣಿ ಪ್ರಶ್ನೆಗಳು.",
-    badge: "Flagship Test Engine",
+    id: "kas-pyq-10k",
+    type: "test-series",
+    title: "KPSC 10,000 PYQ QUESTION PAPERS",
+    kannadaTitle: "೧೦,೦೦೦ ಕೆಪಿಎಸ್‌ಸಿ ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೋತ್ತರ ಪತ್ರಿಕೆಗಳು",
+    tag: "Flagship PYQ Bank · 100 Tests (10,000 Questions)",
+    kannadaTag: "೧೦೦ ಪರೀಕ್ಷೆಗಳು · ೧೦,೦೦೦ ಕೆಪಿಎಸ್‌ಸಿ ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು",
+    description: "Decode, practice, master, and succeed with 10,000 topic-wise and year-wise organized past paper questions across KPSC Prelims & Mains.",
+    kannadaDescription: "ವಿಷಯವಾರು ಮತ್ತು ವರ್ಷವಾರು ವಿಂಗಡಿಸಲಾದ ೧೦,೦೦೦ ಕೆಪಿಎಸ್‌ಸಿ ಹಿಂದಿನ ವರ್ಷದ ಪತ್ರಿಕೆಗಳ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಸಮಗ್ರ ದ್ವಿಭಾಷಾ ವಿವರಣೆಗಳು.",
+    badge: "10,000 PYQs Bank",
     badgeColor: "bg-brand-red text-white font-bold",
-    coverImage: gs1Cover,
+    coverImage: pyq10kCover,
     features: [
-      "100 Tests (10,000 Questions) — KPSC Past Year Questions (PYQs)",
-      "100 Tests (10,000 Questions) — KPSC Prelims Test Series Mocks",
+      "Prelims & Mains Past Year Question Papers (10,000 Qs)",
+      "Topic-Wise Categorized & Year-Wise Organized",
       "Bilingual English & Kannada Explanations with Trap Analytics",
-      "Compulsory Kannada & General English Qualifying Papers Included"
+      "Past Papers. Real Exam Level. Covered Comprehensively."
     ],
     kannadaFeatures: [
-      "೧೦೦ ಪರೀಕ್ಷೆಗಳು (೧೦,೦೦೦ ಪ್ರಶ್ನೆಗಳು) — ಕೆಪಿಎಸ್‌ಸಿ ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು",
-      "೧೦೦ ಪರೀಕ್ಷೆಗಳು (೧೦,೦೦೦ ಪ್ರಶ್ನೆಗಳು) — ಕೆಪಿಎಸ್‌ಸಿ ಮಾದರಿ ಪರೀಕ್ಷಾ ಸರಣಿ",
-      "ದ್ವಿಭಾಷಾ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ವಿವರಣೆಗಳು ಹಾಗೂ ಟ್ರ್ಯಾಪ್ ಪತ್ತೆ",
-      "ಕಡ್ಡಾಯ ಕನ್ನಡ ಮತ್ತು ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್ ಅರ್ಹತಾ ಪರೀಕ್ಷಾ ಹಾಳೆಗಳು"
+      "ಪೂರ್ವಭಾವಿ ಮತ್ತು ಮುಖ್ಯ ಪರೀಕ್ಷೆಯ ೧೦,೦೦೦ ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು",
+      "ವಿಷಯವಾರು ಮತ್ತು ವರ್ಷವಾರು ವರ್ಗೀಕರಿಸಲ್ಪಟ್ಟಿದೆ",
+      "ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ದ್ವಿಭಾಷಾ ಸ್ಪಷ್ಟ ವಿವರಣೆಗಳು",
+      "ನೈಜ ಪರೀಕ್ಷಾ ಮಟ್ಟದ ಸಮಗ್ರ ಅಭ್ಯಾಸ ಸರಣಿ"
     ],
-    ctaLabel: "Enroll in KAS Test Series",
-    kannadaCtaLabel: "ಪರೀಕ್ಷಾ ಸರಣಿಗೆ ನೋಂದಾಯಿಸಿ"
+    primaryCtaLabel: "Access Now",
+    kannadaPrimaryCtaLabel: "ಪ್ರವೇಶಿಸಿ",
+    secondaryCtaLabel: "Attempt Free Test",
+    kannadaSecondaryCtaLabel: "ಉಚಿತ ಪರೀಕ್ಷೆ ನೀಡಿ"
+  },
+  {
+    id: "kas-test-series-10k",
+    type: "test-series",
+    title: "KPSC 10,000 PRELIMS TEST SERIES",
+    kannadaTitle: "೧೦,೦೦೦ ಕೆಪಿಎಸ್‌ಸಿ ಮಾದರಿ ಪರೀಕ್ಷಾ ಸರಣಿ",
+    tag: "Flagship Mock Engine · 100 Tests (10,000 Questions)",
+    kannadaTag: "೧೦೦ ಪರೀಕ್ಷೆಗಳು · ೧೦,೦೦೦ ಕೆಪಿಎಸ್‌ಸಿ ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು",
+    description: "Practice more, recall better, and perform stronger with 10,000 exam-focused mock questions engineered specifically for KPSC Gazetted Probationers.",
+    kannadaDescription: "ಪೂರ್ವಭಾವಿ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಉನ್ನತ ರ‍್ಯಾಂಕ್ ಗಳಿಸಲು ರೂಪಿಸಲಾದ ೧೦,೦೦೦ ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಟ್ರ್ಯಾಪ್ ಅನಾಲಿಟಿಕ್ಸ್.",
+    badge: "10,000 Prelims Mocks",
+    badgeColor: "bg-brand-red text-white font-bold",
+    coverImage: testSeries10kCover,
+    features: [
+      "100 Full-Length & Sectional Prelims Mock Tests (10,000 Qs)",
+      "Wide Range Coverage Mapped to Official KPSC Syllabus",
+      "Conceptual Clarity & High-Yield Trap Analytics",
+      "Bilingual English & Kannada Solutions & Performance Reports"
+    ],
+    kannadaFeatures: [
+      "೧೦೦ ಮಾದರಿ ಪರೀಕ್ಷೆಗಳು (೧೦,೦೦೦ ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು)",
+      "ಅಧಿಕೃತ ಕೆಪಿಎಸ್‌ಸಿ ಪಠ್ಯಕ್ರಮದ ಸಮಗ್ರ ವಿಷಯ ಆವರಿಸುವಿಕೆ",
+      "ವಿಷಯ ಪರಿಕಲ್ಪನೆ ಮತ್ತು ಟ್ರ್ಯಾಪ್ ವಿಶ್ಲೇಷಣೆ",
+      "ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ಫಲಿತಾಂಶ ಅನಾಲಿಟಿಕ್ಸ್"
+    ],
+    primaryCtaLabel: "Access Now",
+    kannadaPrimaryCtaLabel: "ಪ್ರವೇಶಿಸಿ",
+    secondaryCtaLabel: "Attempt Free Test",
+    kannadaSecondaryCtaLabel: "ಉಚಿತ ಪರೀಕ್ಷೆ ನೀಡಿ"
   }
 ];
 
 export default function KASHome() {
   const [activeTab, setActiveTab] = useState<"prelims" | "mains">("prelims");
   const [openAccordion, setOpenAccordion] = useState<string | null>("prelims-p1");
+  const [sampleModalProduct, setSampleModalProduct] = useState<KASProduct | null>(null);
+  const [freeTestModalProduct, setFreeTestModalProduct] = useState<KASProduct | null>(null);
+  const [userSelectedOption, setUserSelectedOption] = useState<number | null>(null);
 
   useEffect(() => {
     document.title = "Approaches to KAS | KPSC Gazetted Probationers Engine | ೨೦೨೬";
@@ -234,7 +289,7 @@ export default function KASHome() {
             {/* Description */}
             <div className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto space-y-2">
               <p>
-                We do not sell generic compilations or copy-pasted notes. We engineer high-yield KPSC Mains GS1-GS4 notes, 100 Tests (10,000 Questions) of KPSC PYQs + 100 Tests (10,000 Questions) of KPSC Prelims Test Series, and the complete official syllabus engine to build your state rank.
+                We do not sell generic compilations or copy-pasted notes. We engineer high-yield KPSC Mains GS1-GS4 & Essay notes, 10,000 KPSC PYQs + 10,000 Prelims Test Series, and the complete official syllabus engine to build your state rank.
               </p>
               <p className="text-xs sm:text-sm font-sans text-slate-500 italic">
                 ಕೆಪಿಎಸ್‌ಸಿ ಪರೀಕ್ಷೆಯ ಪ್ರತಿಯೊಂದು ಹಂತದಲ್ಲೂ ನಿಖರತೆ, ಸ್ಪಷ್ಟತೆ ಮತ್ತು ಯಶಸ್ಸನ್ನು ಸಾಧಿಸಲು ನವೀನ ಮಾರ್ಗದರ್ಶಿ.
@@ -287,8 +342,8 @@ export default function KASHome() {
                   <BookOpen className="w-4 h-4" />
                   <span>MAINS CORE NOTES</span>
                 </div>
-                <span className="text-xl font-display font-bold text-navy-950 block mt-1">GS1 to GS4 Notes</span>
-                <span className="text-xs font-serif text-amber-900 font-semibold block mt-0.5">ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್ ೧-೪ ಟಿಪ್ಪಣಿಗಳು</span>
+                <span className="text-xl font-display font-bold text-navy-950 block mt-1">GS1 to GS4 & Essay</span>
+                <span className="text-xs font-serif text-amber-900 font-semibold block mt-0.5">ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್ ೧-೪ ಮತ್ತು ಪ್ರಬಂಧ</span>
               </div>
 
               <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-brand-red/40 transition-colors">
@@ -306,7 +361,7 @@ export default function KASHome() {
         </div>
       </section>
 
-      {/* 2. THE 5 EXCLUSIVE KAS PRODUCT SHOWCASES */}
+      {/* 2. THE 7 EXCLUSIVE KAS PRODUCT SHOWCASES */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12" id="kas-products">
         
         <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -317,7 +372,7 @@ export default function KASHome() {
             KAS Flagship Learning Products
           </h2>
           <p className="text-base font-serif text-amber-900">
-            ಕೆಪಿಎಸ್‌ಸಿ ಕೆಎಎಸ್ ಅಭ್ಯರ್ಥಿಗಳಿಗಾಗಿ ಸಿದ್ಧಪಡಿಸಿದ ೫ ಪ್ರಮುಖ ಅಧ್ಯಯನ ಉತ್ಪನ್ನಗಳು
+            ಕೆಪಿಎಸ್‌ಸಿ ಕೆಎಎಸ್ ಅಭ್ಯರ್ಥಿಗಳಿಗಾಗಿ ಸಿದ್ಧಪಡಿಸಿದ ೭ ಪ್ರಮುಖ ಅಧ್ಯಯನ ಉತ್ಪನ್ನಗಳು
           </p>
         </div>
 
@@ -328,7 +383,7 @@ export default function KASHome() {
               key={prod.id}
               whileHover={{ y: -6 }}
               className={`rounded-2xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative group ${
-                prod.id === "kas-test-series" ? "lg:col-span-2 border-2 border-brand-red/30 bg-gradient-to-br from-white via-slate-50 to-amber-50/40" : ""
+                prod.type === "test-series" ? "border-2 border-brand-red/30 bg-gradient-to-br from-white via-slate-50 to-red-50/20 shadow-lg" : ""
               }`}
             >
               {/* Top 3D Book Cover Display */}
@@ -351,29 +406,31 @@ export default function KASHome() {
                 </div>
               </div>
 
-              <div className="p-7 space-y-5">
+              <div className="p-7 space-y-5 flex-1 flex flex-col justify-between">
                 
-                {/* Title & Subtitle */}
-                <div className="space-y-1.5">
-                  <h3 className="text-xl font-display font-bold text-navy-950 leading-snug">
-                    {prod.title}
-                  </h3>
-                  <p className="text-xs font-sans text-amber-900 font-semibold leading-relaxed">
-                    {prod.kannadaTitle}
-                  </p>
-                  <p className="text-[11px] font-mono text-slate-400">
-                    {prod.tag}
-                  </p>
-                </div>
+                <div className="space-y-4">
+                  {/* Title & Subtitle */}
+                  <div className="space-y-1.5">
+                    <h3 className="text-xl font-display font-bold text-navy-950 leading-snug">
+                      {prod.title}
+                    </h3>
+                    <p className="text-xs font-sans text-amber-900 font-semibold leading-relaxed">
+                      {prod.kannadaTitle}
+                    </p>
+                    <p className="text-[11px] font-mono text-slate-400">
+                      {prod.tag}
+                    </p>
+                  </div>
 
-                {/* Descriptions */}
-                <div className="space-y-1 text-xs text-slate-600 leading-relaxed">
-                  <p>{prod.description}</p>
-                  <p className="text-slate-500 font-sans italic text-[11px]">{prod.kannadaDescription}</p>
+                  {/* Descriptions */}
+                  <div className="space-y-1 text-xs text-slate-600 leading-relaxed">
+                    <p>{prod.description}</p>
+                    <p className="text-slate-500 font-sans italic text-[11px]">{prod.kannadaDescription}</p>
+                  </div>
                 </div>
 
                 {/* Feature Bullet Checklist */}
-                <div className="space-y-2 pt-2 border-t border-slate-100">
+                <div className="space-y-2 pt-3 border-t border-slate-100">
                   <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider block">
                     Key Coverage Highlights / ಪ್ರಮುಖ ವಿವರಗಳು:
                   </span>
@@ -392,19 +449,35 @@ export default function KASHome() {
 
               </div>
 
-              {/* Card Footer CTA */}
-              <div className="p-6 bg-slate-50/80 border-t border-slate-150 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div>
-                  <span className="text-xs font-bold text-navy-950 block">{prod.ctaLabel}</span>
-                  <span className="text-[11px] font-sans text-amber-800 block">{prod.kannadaCtaLabel}</span>
-                </div>
-                <button
-                  onClick={() => alert(`Enquiry for ${prod.title}. Please contact companion.`)}
-                  className="w-full sm:w-auto bg-navy-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-xl transition duration-150 flex items-center justify-center gap-2 cursor-pointer shadow-xs shrink-0"
+              {/* Card Footer CTA Buttons */}
+              <div className="p-5 bg-slate-50/90 border-t border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                {prod.type === "book" ? (
+                  <button
+                    onClick={() => setSampleModalProduct(prod)}
+                    className="w-full sm:w-1/2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-3 px-3 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs hover:border-slate-400"
+                  >
+                    <FileText className="w-4 h-4 text-brand-red shrink-0" />
+                    <span>Sample Notes</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setFreeTestModalProduct(prod)}
+                    className="w-full sm:w-1/2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-3 px-3 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  >
+                    <Trophy className="w-4 h-4 text-white shrink-0" />
+                    <span>Attempt Free Test</span>
+                  </button>
+                )}
+
+                <a
+                  href="https://login.approachestoias.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-1/2 bg-navy-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider py-3 px-4 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs shrink-0"
                 >
-                  <span>Access Notes</span>
+                  <span>Access Now</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </a>
               </div>
 
             </motion.div>
@@ -1236,6 +1309,154 @@ export default function KASHome() {
           © 2026 Approaches to IAS / KAS. All rights reserved.
         </p>
       </footer>
+
+      {/* SAMPLE NOTES PREVIEW MODAL */}
+      {sampleModalProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/70 backdrop-blur-sm animate-fade-in">
+          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-6 relative">
+            <button 
+              onClick={() => setSampleModalProduct(null)}
+              className="absolute top-5 right-5 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 p-2 rounded-full transition cursor-pointer"
+            >
+              ✕
+            </button>
+
+            <div className="flex flex-col sm:flex-row items-center gap-6 border-b border-slate-100 pb-6">
+              <img src={sampleModalProduct.coverImage} alt={sampleModalProduct.title} className="h-44 object-contain drop-shadow-xl shrink-0" />
+              <div className="space-y-1.5 text-center sm:text-left">
+                <span className="text-xs font-mono font-bold text-brand-red uppercase tracking-wider bg-brand-red-light px-3 py-1 rounded-md">Sample Notes Preview · ಮಾದರಿ ಟಿಪ್ಪಣಿಗಳು</span>
+                <h3 className="text-2xl font-bold text-navy-950 font-display">{sampleModalProduct.title}</h3>
+                <p className="text-xs font-serif text-amber-900">{sampleModalProduct.kannadaTitle}</p>
+              </div>
+            </div>
+
+            <div className="space-y-4 text-sm text-slate-700 leading-relaxed font-sans">
+              <h4 className="font-bold text-navy-950 text-base flex items-center gap-2">
+                <FileText className="w-5 h-5 text-brand-red" />
+                <span>Chapter Index & Sample Notes Excerpt / ಸ್ಯಾಂಪಲ್ ನೋಟ್ಸ್ ಮುನ್ನೋಟ:</span>
+              </h4>
+              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 font-mono text-xs">
+                <p className="font-bold text-navy-950">📌 Unit Coverage & Analytical Highlights:</p>
+                <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
+                  {sampleModalProduct.features.map((f, i) => (
+                    <li key={i}>{f}</li>
+                  ))}
+                </ul>
+              </div>
+              <p className="text-xs text-slate-500 italic">
+                * Complete high-yield notes, flowchart mind-maps, model question answers, and bilingual Kannada keys are available on the Approaches to IAS portal.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
+              <button 
+                onClick={() => setSampleModalProduct(null)}
+                className="w-full sm:w-auto text-slate-600 hover:text-slate-900 font-bold text-xs px-5 py-3 rounded-xl border border-slate-200 cursor-pointer"
+              >
+                Close Preview (ಮುಚ್ಚಿ)
+              </button>
+              <a 
+                href="https://login.approachestoias.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto bg-brand-red hover:bg-brand-red-hover text-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-xl flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              >
+                <span>Access Full Notes on Portal</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ATTEMPT FREE TEST PREVIEW MODAL */}
+      {freeTestModalProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/70 backdrop-blur-sm animate-fade-in">
+          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-6 relative">
+            <button 
+              onClick={() => { setFreeTestModalProduct(null); setUserSelectedOption(null); }}
+              className="absolute top-5 right-5 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 p-2 rounded-full transition cursor-pointer"
+            >
+              ✕
+            </button>
+
+            <div className="flex flex-col sm:flex-row items-center gap-6 border-b border-slate-100 pb-6">
+              <img src={freeTestModalProduct.coverImage} alt={freeTestModalProduct.title} className="h-44 object-contain drop-shadow-xl shrink-0" />
+              <div className="space-y-1.5 text-center sm:text-left">
+                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 px-3 py-1 rounded-md border border-emerald-200">Free Diagnostic Test Workout · ಉಚಿತ ಮಾದರಿ ಪರೀಕ್ಷೆ</span>
+                <h3 className="text-2xl font-bold text-navy-950 font-display">{freeTestModalProduct.title}</h3>
+                <p className="text-xs font-serif text-amber-900">{freeTestModalProduct.kannadaTitle}</p>
+              </div>
+            </div>
+
+            {/* Diagnostic Workout Demo Question */}
+            <div className="space-y-4 font-sans">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono font-bold text-brand-red uppercase">Sample Question #1 / ಮಾದರಿ ಪ್ರಶ್ನೆ ೧</span>
+                <span className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">KPSC Gazette Standard</span>
+              </div>
+
+              <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+                <p className="text-sm font-bold text-navy-950 leading-relaxed">
+                  Q1. Article 371J of the Constitution of India grants special status and reservation privileges to which region of Karnataka?
+                </p>
+                <p className="text-xs font-serif text-amber-900">
+                  ಪ್ರಶ್ನೆ ೧. ಭಾರತ ಸಂವಿಧಾನದ ಅನುಚ್ಛೇದ ೩೭೧(ಜೆ) ಕರ್ನಾಟಕದ ಯಾವ ಪ್ರದೇಶಕ್ಕೆ ವಿಶೇಷ ಸ್ಥಾನಮಾನ ಮತ್ತು ಸೌಲಭ್ಯಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ?
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                  {[
+                    { id: 0, text: "A. Kalyana-Karnataka (ಕಲ್ಯಾಣ-ಕರ್ನಾಟಕ)", correct: true },
+                    { id: 1, text: "B. Coastal Karnataka (ಕರಾವಳಿ ಕರ್ನಾಟಕ)", correct: false },
+                    { id: 2, text: "C. Old Mysore Region (ಹಳೆಯ ಮೈಸೂರು ಭಾಗ)", correct: false },
+                    { id: 3, text: "D. Malnad Region (ಮಲೆನಾಡು ಭಾಗ)", correct: false },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      onClick={() => setUserSelectedOption(opt.id)}
+                      className={`p-3 rounded-xl text-xs text-left font-medium transition cursor-pointer border ${
+                        userSelectedOption === opt.id
+                          ? opt.correct
+                            ? "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-xs"
+                            : "bg-red-50 border-red-400 text-red-950 shadow-xs"
+                          : "bg-white border-slate-200 hover:bg-slate-100 text-slate-800"
+                      }`}
+                    >
+                      {opt.text}
+                    </button>
+                  ))}
+                </div>
+
+                {userSelectedOption !== null && (
+                  <div className="p-3 bg-emerald-100/70 border border-emerald-300 rounded-xl text-xs text-emerald-950 space-y-1">
+                    <strong className="block font-bold">Correct Answer: A — Kalyana-Karnataka (ಅನುಚ್ಛೇದ ೩೭೧-ಜೆ)</strong>
+                    <p>Explanation: Article 371J was inserted by the 98th Constitutional Amendment Act (2012) to provide special provisions for the districts of Kalyana-Karnataka.</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
+              <button 
+                onClick={() => { setFreeTestModalProduct(null); setUserSelectedOption(null); }}
+                className="w-full sm:w-auto text-slate-600 hover:text-slate-900 font-bold text-xs px-5 py-3 rounded-xl border border-slate-200 cursor-pointer"
+              >
+                Close (ಮುಚ್ಚಿ)
+              </button>
+              <a 
+                href="https://login.approachestoias.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-xl flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              >
+                <Trophy className="w-4 h-4" />
+                <span>Attempt Full 10,000 Questions Engine</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
