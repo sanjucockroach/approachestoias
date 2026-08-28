@@ -362,126 +362,234 @@ export default function KASHome() {
       </section>
 
       {/* 2. THE 7 EXCLUSIVE KAS PRODUCT SHOWCASES */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12" id="kas-products">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16" id="kas-products">
         
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-mono font-bold text-brand-red uppercase tracking-widest bg-brand-red-light px-3.5 py-1 rounded-full border border-brand-red/10">
+          <span className="text-xs font-mono font-bold text-brand-red uppercase tracking-widest bg-brand-red-light px-4 py-1.5 rounded-full border border-brand-red/10">
             Exclusive Product Suite · ಕೆಎಎಸ್ ಉತ್ಪನ್ನಗಳ ವಿವರಣೆ
           </span>
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-navy-950">
+          <h2 className="text-3xl sm:text-5xl font-display font-bold text-navy-950">
             KAS Flagship Learning Products
           </h2>
-          <p className="text-base font-serif text-amber-900">
+          <p className="text-base sm:text-xl font-serif text-amber-900 font-medium">
             ಕೆಪಿಎಸ್‌ಸಿ ಕೆಎಎಸ್ ಅಭ್ಯರ್ಥಿಗಳಿಗಾಗಿ ಸಿದ್ಧಪಡಿಸಿದ ೭ ಪ್ರಮುಖ ಅಧ್ಯಯನ ಉತ್ಪನ್ನಗಳು
           </p>
         </div>
 
-        {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {KAS_PRODUCTS.map((prod, idx) => (
-            <motion.div
-              key={prod.id}
-              whileHover={{ y: -6 }}
-              className={`rounded-2xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative group ${
-                prod.type === "test-series" ? "border-2 border-brand-red/30 bg-gradient-to-br from-white via-slate-50 to-red-50/20 shadow-lg" : ""
-              }`}
-            >
-              {/* Top 3D Book Cover Display */}
-              <div className="relative h-64 sm:h-72 bg-gradient-to-b from-slate-100 via-slate-50 to-amber-50/20 p-6 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
-                <div className="absolute inset-0 bg-radial from-transparent to-slate-900/5 pointer-events-none" />
-                <img 
-                  src={prod.coverImage} 
-                  alt={prod.title} 
-                  className="h-full max-w-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
-                />
-                <div className="absolute top-4 left-4 z-10">
-                  <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md ${prod.badgeColor}`}>
-                    {prod.badge}
-                  </span>
-                </div>
-                <div className="absolute top-4 right-4 z-10">
-                  <span className="text-[10px] font-mono font-bold text-slate-500 bg-white/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-slate-200 uppercase shadow-2xs">
-                    Product #{idx + 1}
-                  </span>
-                </div>
-              </div>
+        {/* 2A. FLAGSHIP TEST ENGINES — CENTERED IN NEW ROW FOR ATTRACTION */}
+        <div className="space-y-8 bg-gradient-to-b from-red-50/40 via-amber-50/20 to-transparent p-6 sm:p-10 rounded-3xl border border-red-200/60 shadow-xs">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-xs font-mono font-bold text-brand-red uppercase tracking-widest bg-white px-4 py-1.5 rounded-full border border-brand-red/20 shadow-2xs inline-block">
+              ⚡ Flagship Practice Engines · ೧೦,೦೦೦ ಪ್ರಶ್ನೋತ್ತರ ಸರಣಿ
+            </span>
+            <h3 className="text-2xl sm:text-4xl font-display font-bold text-navy-950">
+              KPSC 10,000 PYQs & 10,000 Prelims Test Series
+            </h3>
+            <p className="text-sm sm:text-base font-sans text-slate-600">
+              ನೈಜ ಪರೀಕ್ಷಾ ಮಟ್ಟದ ೧೦,೦೦೦ ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ೧೦,೦೦೦ ಮಾದರಿ ಪರೀಕ್ಷೆಗಳು (CENTERED FEATURED SUITE)
+            </p>
+          </div>
 
-              <div className="p-7 space-y-5 flex-1 flex flex-col justify-between">
-                
-                <div className="space-y-4">
-                  {/* Title & Subtitle */}
-                  <div className="space-y-1.5">
-                    <h3 className="text-xl font-display font-bold text-navy-950 leading-snug">
-                      {prod.title}
-                    </h3>
-                    <p className="text-xs font-sans text-amber-900 font-semibold leading-relaxed">
-                      {prod.kannadaTitle}
-                    </p>
-                    <p className="text-[11px] font-mono text-slate-400">
-                      {prod.tag}
-                    </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {KAS_PRODUCTS.filter(p => p.type === "test-series").map((prod, idx) => (
+              <motion.div
+                key={prod.id}
+                whileHover={{ y: -6 }}
+                className="rounded-3xl bg-white border-2 border-brand-red/40 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative group"
+              >
+                {/* Top 3D Book Cover Display */}
+                <div className="relative h-72 sm:h-80 bg-gradient-to-b from-slate-100 via-slate-50 to-amber-50/20 p-6 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
+                  <div className="absolute inset-0 bg-radial from-transparent to-slate-900/5 pointer-events-none" />
+                  <img 
+                    src={prod.coverImage} 
+                    alt={prod.title} 
+                    className="h-full max-w-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
+                  />
+                  <div className="absolute top-4 left-4 z-10">
+                    <span className={`text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md ${prod.badgeColor}`}>
+                      {prod.badge}
+                    </span>
                   </div>
-
-                  {/* Descriptions */}
-                  <div className="space-y-1 text-xs text-slate-600 leading-relaxed">
-                    <p>{prod.description}</p>
-                    <p className="text-slate-500 font-sans italic text-[11px]">{prod.kannadaDescription}</p>
+                  <div className="absolute top-4 right-4 z-10">
+                    <span className="text-xs font-mono font-bold text-slate-600 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-full border border-slate-200 uppercase shadow-2xs">
+                      Test Engine #{idx + 1}
+                    </span>
                   </div>
                 </div>
 
-                {/* Feature Bullet Checklist */}
-                <div className="space-y-2 pt-3 border-t border-slate-100">
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider block">
-                    Key Coverage Highlights / ಪ್ರಮುಖ ವಿವರಗಳು:
-                  </span>
-                  <div className="space-y-2">
-                    {prod.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="space-y-0.5 text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                        <div className="flex items-start gap-2 font-medium">
-                          <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{feat}</span>
+                <div className="p-7 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
+                  <div className="space-y-4">
+                    {/* Title & Subtitle (+20% Font Size) */}
+                    <div className="space-y-2">
+                      <h3 className="text-2xl sm:text-3xl font-display font-bold text-navy-950 leading-snug">
+                        {prod.title}
+                      </h3>
+                      <p className="text-sm sm:text-base font-sans text-amber-900 font-semibold leading-relaxed">
+                        {prod.kannadaTitle}
+                      </p>
+                      <p className="text-xs sm:text-sm font-mono text-slate-500 font-medium">
+                        {prod.tag}
+                      </p>
+                    </div>
+
+                    {/* Descriptions (+20% Font Size) */}
+                    <div className="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed font-sans">
+                      <p>{prod.description}</p>
+                      <p className="text-slate-600 font-sans italic text-xs sm:text-sm">{prod.kannadaDescription}</p>
+                    </div>
+                  </div>
+
+                  {/* Feature Bullet Checklist (+20% Font Size) */}
+                  <div className="space-y-2.5 pt-4 border-t border-slate-100">
+                    <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider block">
+                      Key Coverage Highlights / ಪ್ರಮುಖ ವಿವರಗಳು:
+                    </span>
+                    <div className="space-y-2.5">
+                      {prod.features.map((feat, fIdx) => (
+                        <div key={fIdx} className="space-y-1 text-sm text-slate-800 bg-slate-50/90 p-3 rounded-2xl border border-slate-200/80">
+                          <div className="flex items-start gap-2.5 font-semibold">
+                            <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                            <span className="text-sm leading-snug">{feat}</span>
+                          </div>
+                          <p className="pl-7 text-xs sm:text-sm text-amber-900 font-sans italic leading-relaxed">{prod.kannadaFeatures[fIdx]}</p>
                         </div>
-                        <p className="pl-6 text-[11px] text-amber-900 font-sans italic">{prod.kannadaFeatures[fIdx]}</p>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-              </div>
-
-              {/* Card Footer CTA Buttons */}
-              <div className="p-5 bg-slate-50/90 border-t border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                {prod.type === "book" ? (
-                  <button
-                    onClick={() => setSampleModalProduct(prod)}
-                    className="w-full sm:w-1/2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-3 px-3 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs hover:border-slate-400"
-                  >
-                    <FileText className="w-4 h-4 text-brand-red shrink-0" />
-                    <span>Sample Notes</span>
-                  </button>
-                ) : (
+                {/* Card Footer CTA Buttons (+20% Font Size) */}
+                <div className="p-6 bg-slate-50 border-t border-slate-200/90 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5">
                   <button
                     onClick={() => setFreeTestModalProduct(prod)}
-                    className="w-full sm:w-1/2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-3 px-3 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                    className="w-full sm:w-1/2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm py-3.5 px-4 rounded-xl transition duration-150 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                   >
                     <Trophy className="w-4 h-4 text-white shrink-0" />
                     <span>Attempt Free Test</span>
                   </button>
-                )}
 
-                <a
-                  href="https://login.approachestoias.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-1/2 bg-navy-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider py-3 px-4 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs shrink-0"
-                >
-                  <span>Access Now</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
+                  <a
+                    href="https://login.approachestoias.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-1/2 bg-navy-950 hover:bg-black text-white text-sm font-bold uppercase tracking-wider py-3.5 px-5 rounded-xl transition duration-150 flex items-center justify-center gap-2 cursor-pointer shadow-xs shrink-0"
+                  >
+                    <span>Access Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
 
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* 2B. MAINS HARDCOVER MANUALS (5 BOOKS) */}
+        <div className="space-y-8 pt-6">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-xs font-mono font-bold text-navy-950 uppercase tracking-widest bg-slate-200/80 px-4 py-1.5 rounded-full border border-slate-300 inline-block shadow-2xs">
+              📖 KPSC Mains Hardcover Master Edition Books · ಮುಖ್ಯ ಪರೀಕ್ಷಾ ಗ್ರಂಥಗಳು
+            </span>
+            <h3 className="text-2xl sm:text-4xl font-display font-bold text-navy-950">
+              KPSC Mains Core Notes (GS1 - GS4 & Essay)
+            </h3>
+            <p className="text-sm sm:text-base font-sans text-slate-600">
+              ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್ ೧-೪ ಮತ್ತು ಪ್ರಬಂಧಕ್ಕಾಗಿ ಸಿದ್ಧಪಡಿಸಿದ ೫ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶಿ ಪುಸ್ತಕಗಳು
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {KAS_PRODUCTS.filter(p => p.type === "book").map((prod, idx) => (
+              <motion.div
+                key={prod.id}
+                whileHover={{ y: -6 }}
+                className="rounded-3xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative group"
+              >
+                {/* Top 3D Book Cover Display */}
+                <div className="relative h-64 sm:h-72 bg-gradient-to-b from-slate-100 via-slate-50 to-amber-50/20 p-6 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
+                  <div className="absolute inset-0 bg-radial from-transparent to-slate-900/5 pointer-events-none" />
+                  <img 
+                    src={prod.coverImage} 
+                    alt={prod.title} 
+                    className="h-full max-w-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
+                  />
+                  <div className="absolute top-4 left-4 z-10">
+                    <span className={`text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md ${prod.badgeColor}`}>
+                      {prod.badge}
+                    </span>
+                  </div>
+                  <div className="absolute top-4 right-4 z-10">
+                    <span className="text-xs font-mono font-bold text-slate-500 bg-white/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-slate-200 uppercase shadow-2xs">
+                      Book #{idx + 1}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-7 space-y-5 flex-1 flex flex-col justify-between">
+                  <div className="space-y-4">
+                    {/* Title & Subtitle (+20% Font Size) */}
+                    <div className="space-y-1.5">
+                      <h3 className="text-2xl font-display font-bold text-navy-950 leading-snug">
+                        {prod.title}
+                      </h3>
+                      <p className="text-sm font-sans text-amber-900 font-semibold leading-relaxed">
+                        {prod.kannadaTitle}
+                      </p>
+                      <p className="text-xs font-mono text-slate-500">
+                        {prod.tag}
+                      </p>
+                    </div>
+
+                    {/* Descriptions (+20% Font Size) */}
+                    <div className="space-y-1 text-sm text-slate-700 leading-relaxed font-sans">
+                      <p>{prod.description}</p>
+                      <p className="text-slate-600 font-sans italic text-xs">{prod.kannadaDescription}</p>
+                    </div>
+                  </div>
+
+                  {/* Feature Bullet Checklist (+20% Font Size) */}
+                  <div className="space-y-2 pt-3 border-t border-slate-100">
+                    <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider block">
+                      Key Coverage Highlights / ಪ್ರಮುಖ ವಿವರಗಳು:
+                    </span>
+                    <div className="space-y-2">
+                      {prod.features.map((feat, fIdx) => (
+                        <div key={fIdx} className="space-y-0.5 text-xs sm:text-sm text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                          <div className="flex items-start gap-2 font-semibold">
+                            <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </div>
+                          <p className="pl-6 text-xs text-amber-900 font-sans italic">{prod.kannadaFeatures[fIdx]}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card Footer CTA Buttons (+20% Font Size) */}
+                <div className="p-5 bg-slate-50/90 border-t border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  <button
+                    onClick={() => setSampleModalProduct(prod)}
+                    className="w-full sm:w-1/2 bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs hover:border-slate-400"
+                  >
+                    <FileText className="w-4 h-4 text-brand-red shrink-0" />
+                    <span>Sample Notes</span>
+                  </button>
+
+                  <a
+                    href="https://login.approachestoias.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-1/2 bg-navy-950 hover:bg-black text-white text-xs sm:text-sm font-bold uppercase tracking-wider py-3 px-4 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs shrink-0"
+                  >
+                    <span>Access Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+
+              </motion.div>
+            ))}
+          </div>
         </div>
 
       </section>
