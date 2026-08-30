@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  Compass, BookOpen, Sparkle, ArrowRight, CheckCircle, 
+  Compass, BookOpen, Sparkle, ArrowRight, CheckCircle, X,
   CaretDown, CaretUp, MagnifyingGlass, ShieldCheck, FileText, 
   Trophy, Brain, Star, ListNumbers, Scales, GraduationCap, MapTrifold, Globe
 } from "@phosphor-icons/react";
@@ -18,6 +18,7 @@ import essayCover from "../../assets/kas/essay_cover.png";
 import essayKannadaCover from "../../assets/kas/essay_kannada_cover.jpg";
 import pyq10kCover from "../../assets/kas/pyq_10k_cover.jpg";
 import testSeries10kCover from "../../assets/kas/test_series_10k_cover.jpg";
+import gandaberundaBanner from "../../assets/kas/gandaberunda_banner.jpg";
 
 // The Exclusive Product Showcases
 interface KASProduct {
@@ -54,7 +55,7 @@ const AutoImageCarousel = ({ images, title }: { images: string[]; title: string 
   }, [images]);
 
   return (
-    <div className="relative h-full w-full flex items-center justify-center overflow-hidden">
+    <div className="relative h-full w-full flex items-center justify-center overflow-hidden p-0">
       <AnimatePresence mode="wait">
         <motion.img
           key={currentIdx}
@@ -64,12 +65,12 @@ const AutoImageCarousel = ({ images, title }: { images: string[]; title: string 
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0.85, scale: 0.98 }}
           transition={{ duration: 0.2 }}
-          className="h-full max-w-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
+          className="w-full h-full object-cover rounded-xl drop-shadow-2xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
         />
       </AnimatePresence>
 
       {images.length > 1 && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-navy-950/70 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20 z-20">
+        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-navy-950/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 z-20 shadow-md">
           {images.map((_, i) => (
             <div
               key={i}
@@ -301,6 +302,7 @@ export default function KASHome() {
   const [sampleModalProduct, setSampleModalProduct] = useState<KASProduct | null>(null);
   const [freeTestModalProduct, setFreeTestModalProduct] = useState<KASProduct | null>(null);
   const [userSelectedOption, setUserSelectedOption] = useState<number | null>(null);
+  const [showBannerPopup, setShowBannerPopup] = useState(true);
 
   useEffect(() => {
     document.title = "Approaches to KAS | KPSC Gazetted Probationers Engine | ೨೦೨೬";
@@ -314,6 +316,65 @@ export default function KASHome() {
   return (
     <div className="min-h-screen bg-[#faf8f5] text-slate-900 font-sans selection:bg-brand-red-light selection:text-navy-950" id="kas-landing-page">
       
+      {/* 0. GANDABERUNDA POPUP BANNER MODAL ON OPEN & REFRESH */}
+      <AnimatePresence>
+        {showBannerPopup && (
+          <div 
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md"
+            onClick={() => setShowBannerPopup(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-500/40 flex flex-col max-h-[92vh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setShowBannerPopup(false)}
+                className="absolute top-4 right-4 z-30 bg-navy-950/85 hover:bg-black text-amber-400 p-2.5 rounded-full backdrop-blur-md transition shadow-xl cursor-pointer border border-amber-400/40"
+                aria-label="Close Gandaberunda Popup"
+              >
+                <X className="w-6 h-6" />
+              </button>
+
+              {/* Banner Graphic Display */}
+              <div className="relative overflow-hidden bg-gradient-to-b from-amber-950 via-slate-950 to-navy-950 flex items-center justify-center p-2 sm:p-4">
+                <img
+                  src={gandaberundaBanner}
+                  alt="Approach KAS Gandaberunda Banner"
+                  className="w-full h-auto max-h-[72vh] object-contain drop-shadow-2xl rounded-2xl border border-white/10"
+                />
+              </div>
+
+              {/* Popup Action Bar */}
+              <div className="p-4 sm:p-5 bg-gradient-to-r from-navy-950 via-slate-900 to-navy-950 text-white flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-amber-500/30">
+                <div className="text-center sm:text-left">
+                  <span className="text-xs font-mono font-bold text-amber-400 block uppercase tracking-wider">
+                    GANDABERUNDA · ಗಂಡಭೇರುಂಡ
+                  </span>
+                  <p className="text-base sm:text-lg font-serif text-amber-100 font-bold">
+                    "ನಿಮ್ಮ ಕನಸು, ನಮ್ಮ ದಾರಿ"
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 w-full sm:w-auto">
+                  <button
+                    onClick={() => setShowBannerPopup(false)}
+                    className="w-full sm:w-auto bg-brand-red hover:bg-brand-red-hover text-white text-xs sm:text-sm font-bold uppercase tracking-wider py-3 px-6 rounded-xl transition duration-150 cursor-pointer shadow-lg flex items-center justify-center gap-2"
+                  >
+                    <span>Explore KAS Platform</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden pt-12 pb-20 border-b border-slate-200/80 bg-gradient-to-b from-white via-[#faf8f5] to-[#f4efe6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -345,9 +406,6 @@ export default function KASHome() {
                 <h2 className="text-3xl sm:text-5xl font-serif font-bold text-brand-red tracking-wide drop-shadow-2xs">
                   "ನಿಮ್ಮ ಕನಸು, ನಮ್ಮ ದಾರಿ"
                 </h2>
-                <p className="text-xs sm:text-sm font-mono text-amber-900 uppercase tracking-widest font-semibold">
-                  (Nimma Kanasu, Namma Daari · Your Dream, Our Path)
-                </p>
               </div>
 
               {/* Historic First Time Bilingual Heart-Touching Declaration */}
