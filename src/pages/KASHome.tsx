@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { 
@@ -316,64 +317,67 @@ export default function KASHome() {
   return (
     <div className="min-h-screen bg-[#faf8f5] text-slate-900 font-sans selection:bg-brand-red-light selection:text-navy-950" id="kas-landing-page">
       
-      {/* 0. GANDABERUNDA POPUP BANNER MODAL ON OPEN & REFRESH */}
-      <AnimatePresence>
-        {showBannerPopup && (
-          <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md"
-            onClick={() => setShowBannerPopup(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-500/40 flex flex-col max-h-[92vh]"
-              onClick={(e) => e.stopPropagation()}
+      {/* 0. GANDABERUNDA POPUP BANNER MODAL ANCHORED TO DOCUMENT BODY (VIEWPORT SCREEN TOP) */}
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {showBannerPopup && (
+            <div 
+              className="fixed top-0 left-0 w-screen h-screen z-[9999] flex items-start justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto pt-6 sm:pt-10"
+              onClick={() => setShowBannerPopup(false)}
             >
-              {/* Close Button */}
-              <button
-                onClick={() => setShowBannerPopup(false)}
-                className="absolute top-4 right-4 z-30 bg-navy-950/85 hover:bg-black text-amber-400 p-2.5 rounded-full backdrop-blur-md transition shadow-xl cursor-pointer border border-amber-400/40"
-                aria-label="Close Gandaberunda Popup"
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: -20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: -20 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-500/50 flex flex-col max-h-[92vh] my-auto sm:my-0"
+                onClick={(e) => e.stopPropagation()}
               >
-                <X className="w-6 h-6" />
-              </button>
+                {/* Close Button */}
+                <button
+                  onClick={() => setShowBannerPopup(false)}
+                  className="absolute top-4 right-4 z-30 bg-navy-950/90 hover:bg-black text-amber-400 p-2.5 rounded-full backdrop-blur-md transition shadow-xl cursor-pointer border border-amber-400/40"
+                  aria-label="Close Gandaberunda Popup"
+                >
+                  <X className="w-6 h-6" />
+                </button>
 
-              {/* Banner Graphic Display */}
-              <div className="relative overflow-hidden bg-gradient-to-b from-amber-950 via-slate-950 to-navy-950 flex items-center justify-center p-2 sm:p-4">
-                <img
-                  src={gandaberundaBanner}
-                  alt="Approach KAS Gandaberunda Banner"
-                  className="w-full h-auto max-h-[72vh] object-contain drop-shadow-2xl rounded-2xl border border-white/10"
-                />
-              </div>
-
-              {/* Popup Action Bar */}
-              <div className="p-4 sm:p-5 bg-gradient-to-r from-navy-950 via-slate-900 to-navy-950 text-white flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-amber-500/30">
-                <div className="text-center sm:text-left">
-                  <span className="text-xs font-mono font-bold text-amber-400 block uppercase tracking-wider">
-                    GANDABERUNDA · ಗಂಡಭೇರುಂಡ
-                  </span>
-                  <p className="text-base sm:text-lg font-serif text-amber-100 font-bold">
-                    "ನಿಮ್ಮ ಕನಸು, ನಮ್ಮ ದಾರಿ"
-                  </p>
+                {/* Banner Graphic Display */}
+                <div className="relative overflow-hidden bg-gradient-to-b from-amber-950 via-slate-950 to-navy-950 flex items-center justify-center p-2 sm:p-4">
+                  <img
+                    src={gandaberundaBanner}
+                    alt="Approach KAS Gandaberunda Banner"
+                    className="w-full h-auto max-h-[72vh] object-contain drop-shadow-2xl rounded-2xl border border-white/10"
+                  />
                 </div>
 
-                <div className="flex items-center gap-3 w-full sm:w-auto">
-                  <button
-                    onClick={() => setShowBannerPopup(false)}
-                    className="w-full sm:w-auto bg-brand-red hover:bg-brand-red-hover text-white text-xs sm:text-sm font-bold uppercase tracking-wider py-3 px-6 rounded-xl transition duration-150 cursor-pointer shadow-lg flex items-center justify-center gap-2"
-                  >
-                    <span>Explore KAS Platform</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                {/* Popup Action Bar */}
+                <div className="p-4 sm:p-5 bg-gradient-to-r from-navy-950 via-slate-900 to-navy-950 text-white flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-amber-500/30">
+                  <div className="text-center sm:text-left">
+                    <span className="text-xs font-mono font-bold text-amber-400 block uppercase tracking-wider">
+                      GANDABERUNDA · ಗಂಡಭೇರುಂಡ
+                    </span>
+                    <p className="text-base sm:text-lg font-serif text-amber-100 font-bold">
+                      "ನಿಮ್ಮ ಕನಸು, ನಮ್ಮ ದಾರಿ"
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3 w-full sm:w-auto">
+                    <button
+                      onClick={() => setShowBannerPopup(false)}
+                      className="w-full sm:w-auto bg-brand-red hover:bg-brand-red-hover text-white text-xs sm:text-sm font-bold uppercase tracking-wider py-3 px-6 rounded-xl transition duration-150 cursor-pointer shadow-lg flex items-center justify-center gap-2"
+                    >
+                      <span>Explore KAS Platform</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden pt-12 pb-20 border-b border-slate-200/80 bg-gradient-to-b from-white via-[#faf8f5] to-[#f4efe6]">
