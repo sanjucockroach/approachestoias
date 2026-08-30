@@ -27,6 +27,7 @@ interface KASProduct {
   badge: string;
   badgeColor: string;
   coverImage: string;
+  coverImages?: string[];
   features: string[];
   kannadaFeatures: string[];
   primaryCtaLabel: string;
@@ -34,6 +35,49 @@ interface KASProduct {
   secondaryCtaLabel: string;
   kannadaSecondaryCtaLabel: string;
 }
+
+// Automatic 0.5s Image Carousel for English & Kannada cover images
+const AutoImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
+  const [currentIdx, setCurrentIdx] = useState(0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIdx((prev) => (prev + 1) % images.length);
+    }, 500); // 0.5 sec auto scroll / flip as requested
+    return () => clearInterval(interval);
+  }, [images]);
+
+  return (
+    <div className="relative h-full w-full flex items-center justify-center overflow-hidden">
+      <AnimatePresence mode="wait">
+        <motion.img
+          key={currentIdx}
+          src={images[currentIdx]}
+          alt={`${title} cover ${currentIdx + 1}`}
+          initial={{ opacity: 0.85, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0.85, scale: 0.98 }}
+          transition={{ duration: 0.2 }}
+          className="h-full max-w-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
+        />
+      </AnimatePresence>
+
+      {images.length > 1 && (
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-navy-950/70 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20 z-20">
+          {images.map((_, i) => (
+            <div
+              key={i}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === currentIdx ? "w-4 bg-amber-400" : "w-1.5 bg-white/60"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const KAS_PRODUCTS: KASProduct[] = [
   {
@@ -276,8 +320,39 @@ export default function KASHome() {
               </span>
             </div>
 
+            {/* GANDABERUNDA EMBLEM & KANNADA TAGLINE */}
+            <div className="flex flex-col items-center justify-center space-y-3 pt-2">
+              {/* Gandaberunda State Crest Icon Badge */}
+              <div className="inline-flex items-center gap-2.5 bg-gradient-to-r from-amber-950 via-amber-800 to-amber-950 text-amber-200 px-6 py-2.5 rounded-full border border-amber-400/40 shadow-lg hover:shadow-xl transition-all">
+                <span className="text-xl leading-none">🦅👑🦅</span>
+                <span className="font-mono font-bold text-xs sm:text-sm tracking-widest uppercase text-amber-300">
+                  GANDABERUNDA · ಗಂಡಭೇರುಂಡ
+                </span>
+              </div>
+
+              {/* Tagline: Nimma Kanasu, Namma Daari */}
+              <div className="text-center space-y-1">
+                <h2 className="text-3xl sm:text-5xl font-serif font-bold text-brand-red tracking-wide drop-shadow-2xs">
+                  "ನಿಮ್ಮ ಕನಸು, ನಮ್ಮ ದಾರಿ"
+                </h2>
+                <p className="text-xs sm:text-sm font-mono text-amber-900 uppercase tracking-widest font-semibold">
+                  (Nimma Kanasu, Namma Daari · Your Dream, Our Path)
+                </p>
+              </div>
+
+              {/* Historic First Time Bilingual Declaration */}
+              <div className="bg-gradient-to-r from-amber-500/10 via-brand-red/10 to-amber-500/10 p-4 sm:p-5 rounded-2xl border border-brand-red/25 max-w-2xl text-center space-y-1.5 shadow-2xs">
+                <p className="text-sm sm:text-base font-bold text-navy-950">
+                  "Our all products are designed both in English and Kannada first time in the History."
+                </p>
+                <p className="text-xs sm:text-sm font-serif text-amber-950 font-semibold italic">
+                  ಚರಿತ್ರೆಯಲ್ಲೇ ಮೊದಲ ಬಾರಿಗೆ ನಮ್ಮ ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳನ್ನು ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ಎರಡೂ ಮಾಧ್ಯಮಗಳಲ್ಲಿ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.
+                </p>
+              </div>
+            </div>
+
             {/* Main Headline */}
-            <div className="space-y-3">
+            <div className="space-y-3 pt-2">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold text-navy-950 leading-tight">
                 Architecting Administrative Persistence for <span className="text-brand-red">KPSC KAS</span>
               </h1>
@@ -397,14 +472,10 @@ export default function KASHome() {
                 whileHover={{ y: -6 }}
                 className="rounded-3xl bg-white border-2 border-brand-red/40 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative group"
               >
-                {/* Top 3D Book Cover Display */}
+                {/* Top 3D Book Cover Display with 0.5s Auto Switcher */}
                 <div className="relative h-72 sm:h-80 bg-gradient-to-b from-slate-100 via-slate-50 to-amber-50/20 p-6 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
                   <div className="absolute inset-0 bg-radial from-transparent to-slate-900/5 pointer-events-none" />
-                  <img 
-                    src={prod.coverImage} 
-                    alt={prod.title} 
-                    className="h-full max-w-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
-                  />
+                  <AutoImageCarousel images={prod.coverImages || [prod.coverImage]} title={prod.title} />
                   <div className="absolute top-4 left-4 z-10">
                     <span className={`text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md ${prod.badgeColor}`}>
                       {prod.badge}
@@ -505,14 +576,10 @@ export default function KASHome() {
                 whileHover={{ y: -6 }}
                 className="rounded-3xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative group"
               >
-                {/* Top 3D Book Cover Display */}
+                {/* Top 3D Book Cover Display with 0.5s Auto Switcher */}
                 <div className="relative h-64 sm:h-72 bg-gradient-to-b from-slate-100 via-slate-50 to-amber-50/20 p-6 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
                   <div className="absolute inset-0 bg-radial from-transparent to-slate-900/5 pointer-events-none" />
-                  <img 
-                    src={prod.coverImage} 
-                    alt={prod.title} 
-                    className="h-full max-w-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-300 transform-gpu"
-                  />
+                  <AutoImageCarousel images={prod.coverImages || [prod.coverImage]} title={prod.title} />
                   <div className="absolute top-4 left-4 z-10">
                     <span className={`text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md ${prod.badgeColor}`}>
                       {prod.badge}
