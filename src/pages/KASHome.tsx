@@ -7,10 +7,15 @@ import {
   Trophy, Brain, Star, ListNumbers, Scales, GraduationCap, MapTrifold, Globe
 } from "@phosphor-icons/react";
 import gs1Cover from "../../assets/kas/gs1_cover.jpg";
+import gs1KannadaCover from "../../assets/kas/gs1_kannada_cover.jpg";
 import gs2Cover from "../../assets/kas/gs2_cover.jpg";
+import gs2KannadaCover from "../../assets/kas/gs2_kannada_cover.jpg";
 import gs3Cover from "../../assets/kas/gs3_cover.jpg";
+import gs3KannadaCover from "../../assets/kas/gs3_kannada_cover.jpg";
 import gs4Cover from "../../assets/kas/gs4_cover.png";
+import gs4KannadaCover from "../../assets/kas/gs4_kannada_cover.jpg";
 import essayCover from "../../assets/kas/essay_cover.png";
+import essayKannadaCover from "../../assets/kas/essay_kannada_cover.jpg";
 import pyq10kCover from "../../assets/kas/pyq_10k_cover.jpg";
 import testSeries10kCover from "../../assets/kas/test_series_10k_cover.jpg";
 
@@ -92,6 +97,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     badge: "GS1 Core Notes",
     badgeColor: "bg-amber-500 text-white",
     coverImage: gs1Cover,
+    coverImages: [gs1Cover, gs1KannadaCover],
     features: [
       "Kadambas to Vijayanagara & Freedom Movement in Karnataka (Unit 3 & 4)",
       "Post-Independence Consolidation & Backward Class Reports (Havanur, Venkataswamy, Chinnappa Reddy)",
@@ -121,6 +127,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     badge: "GS2 Governance Notes",
     badgeColor: "bg-blue-600 text-white",
     coverImage: gs2Cover,
+    coverImages: [gs2Cover, gs2KannadaCover],
     features: [
       "Physiographic Divisions & Agro-Climatic Zones of Karnataka",
       "Article 371J Special Provisions for Kalyana-Karnataka Region",
@@ -150,6 +157,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     badge: "GS3 S&T Notes",
     badgeColor: "bg-emerald-600 text-white",
     coverImage: gs3Cover,
+    coverImages: [gs3Cover, gs3KannadaCover],
     features: [
       "Karnataka IT Policy, E-Governance & Digital Divide Prevention",
       "Horticulture & Sericulture Systems in Karnataka Economy",
@@ -171,14 +179,15 @@ const KAS_PRODUCTS: KASProduct[] = [
     id: "kas-mains-gs4",
     type: "book",
     title: "KPSC MAINS GS4 Notes",
-    kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್-೪ ನೀತಿಶಾಸ್ತ್ರ ಮತ್ತು ಮನೋಭಾವ",
+    kannadaTitle: "ಕೆಪಿಎಸ್‌ಸಿ ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಜಿಎಸ್-೪ ನೈತಿಕತೆ ಮತ್ತು ಸುಡಾಡಳಿತ",
     tag: "GS Paper IV · Ethics, Integrity & Aptitude",
-    kannadaTag: "ನೀತಿಶಾಸ್ತ್ರ, ಸತ್ಯನಿಷ್ಠೆ ಮತ್ತು ಸಾಮರ್ಥ್ಯ",
-    description: "Essence & Determinants of Ethics in Public Administration, Human Values, Moral Thinkers of Karnataka & India, Public Service Aptitude, and Real-Life Applied Karnataka Administrative Case Studies.",
-    kannadaDescription: "ಸಾರ್ವಜನಿಕ ಆಡಳಿತದಲ್ಲಿ ನೀತಿಶಾಸ್ತ್ರ, ಮಾನವ ಮೌಲ್ಯಗಳು, ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ತತ್ವಜ್ಞಾನಿಗಳು ಹಾಗೂ ಆಡಳಿತಾತ್ಮಕ ಕೇಸ್ ಸ್ಟಡಿಗಳು.",
+    kannadaTag: "ನೈತಿಕತೆ, ಪ್ರಾಮಾಣಿಕತೆ ಮತ್ತು ಮಾನವ ಮೌಲ್ಯಗಳು",
+    description: "Comprehensive Ethics framework covering Moral Philosophy (Socrates, Buddha, Basavanna), Public Service Values, Anti-Corruption Measures, Emotional Intelligence & Applied Case Studies.",
+    kannadaDescription: "ಸಾಕ್ರಟೀಸ್, ಬುದ್ಧ, ಬಸವಣ್ಣನವರ ನೈತಿಕ ತತ್ವಗಳು, ಸಾರ್ವಜನಿಕ ಸೇವಾ ಮೌಲ್ಯಗಳು, ಭ್ರಷ್ಟಾಚಾರ ನಿರ್ಮೂಲನೆ ಮತ್ತು ನೈಜ ಕೇಸ್ ಸ್ಟಡೀಸ್.",
     badge: "GS4 Ethics Notes",
     badgeColor: "bg-purple-600 text-white",
     coverImage: gs4Cover,
+    coverImages: [gs4Cover, gs4KannadaCover],
     features: [
       "Philosophical Basis of Governance & Lessons from Indian Reformers",
       "Probity in Public Service, RTI, Code of Conduct & Citizen Charters",
@@ -208,6 +217,7 @@ const KAS_PRODUCTS: KASProduct[] = [
     badge: "Paper I Essay Manual",
     badgeColor: "bg-red-600 text-white",
     coverImage: essayCover,
+    coverImages: [essayCover, essayKannadaCover],
     features: [
       "Two Essays Architecture (Section A: National & Section B: Karnataka)",
       "12 Philosophical & Contemporary Themes with Opening Hooks",
@@ -340,13 +350,17 @@ export default function KASHome() {
                 </p>
               </div>
 
-              {/* Historic First Time Bilingual Declaration */}
-              <div className="bg-gradient-to-r from-amber-500/10 via-brand-red/10 to-amber-500/10 p-4 sm:p-5 rounded-2xl border border-brand-red/25 max-w-2xl text-center space-y-1.5 shadow-2xs">
-                <p className="text-sm sm:text-base font-bold text-navy-950">
-                  "Our all products are designed both in English and Kannada first time in the History."
+              {/* Historic First Time Bilingual Heart-Touching Declaration */}
+              <div className="bg-gradient-to-r from-amber-500/15 via-brand-red/10 to-amber-500/15 p-5 sm:p-6 rounded-2xl border border-brand-red/30 max-w-3xl text-center space-y-2 shadow-sm">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-brand-red uppercase tracking-wider bg-white px-3 py-1 rounded-full border border-brand-red/20 shadow-2xs">
+                  <Sparkle className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                  <span>A Historic Milestone for KPSC Aspirants · ಚಾರಿತ್ರಿಕ ಮೈಲಿಗಲ್ಲು</span>
+                </div>
+                <p className="text-base sm:text-lg font-display font-bold text-navy-950 leading-snug">
+                  "For the first time in KPSC history, every single learning resource is natively crafted in both English & Kannada — empowering your dream in the language of your heart."
                 </p>
-                <p className="text-xs sm:text-sm font-serif text-amber-950 font-semibold italic">
-                  ಚರಿತ್ರೆಯಲ್ಲೇ ಮೊದಲ ಬಾರಿಗೆ ನಮ್ಮ ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳನ್ನು ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ಎರಡೂ ಮಾಧ್ಯಮಗಳಲ್ಲಿ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.
+                <p className="text-xs sm:text-sm font-serif text-amber-950 font-semibold italic leading-relaxed">
+                  "ಕೆಪಿಎಸ್‌ಸಿ ಇತಿಹಾಸದಲ್ಲೇ ಪ್ರಥಮ ಬಾರಿಗೆ, ಪ್ರತಿಯೊಂದು ಅಧ್ಯಯನ ಸಂಪನ್ಮೂಲವನ್ನು ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ಎರಡೂ ಭಾಷೆಗಳಲ್ಲಿ ನಿಮ್ಮ ಹೃದಯದ ಮಾತಿಗೆ ಸ್ಪಂದಿಸುವಂತೆ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ."
                 </p>
               </div>
             </div>
