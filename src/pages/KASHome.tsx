@@ -607,13 +607,15 @@ export default function KASHome() {
 
                 {/* Card Footer CTA Buttons (+20% Font Size) */}
                 <div className="p-6 bg-slate-50 border-t border-slate-200/90 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5">
-                  <button
-                    onClick={() => setFreeTestModalProduct(prod)}
+                  <a
+                    href="https://login.approachestoias.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-full sm:w-1/2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm py-3.5 px-4 rounded-xl transition duration-150 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                   >
                     <Trophy className="w-4 h-4 text-white shrink-0" />
                     <span>Attempt Free Test</span>
-                  </button>
+                  </a>
 
                   <a
                     href="https://login.approachestoias.com"
@@ -711,13 +713,15 @@ export default function KASHome() {
 
                 {/* Card Footer CTA Buttons (+20% Font Size) */}
                 <div className="p-5 bg-slate-50/90 border-t border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                  <button
-                    onClick={() => setSampleModalProduct(prod)}
+                  <a
+                    href="https://drive.google.com/drive/folders/1rgbUYRVcv5vcRSbh4xHtABgQRpLRTTI7?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-full sm:w-1/2 bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs hover:border-slate-400"
                   >
                     <FileText className="w-4 h-4 text-brand-red shrink-0" />
                     <span>Sample Notes</span>
-                  </button>
+                  </a>
 
                   <a
                     href="https://login.approachestoias.com"
@@ -1607,12 +1611,12 @@ export default function KASHome() {
                 Close Preview (ಮುಚ್ಚಿ)
               </button>
               <a 
-                href="https://login.approachestoias.com" 
+                href="https://drive.google.com/drive/folders/1rgbUYRVcv5vcRSbh4xHtABgQRpLRTTI7?usp=sharing" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto bg-brand-red hover:bg-brand-red-hover text-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-xl flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
-                <span>Access Full Notes on Portal</span>
+                <span>View Sample Notes on Google Drive</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
