@@ -264,7 +264,7 @@ function AtlasInner() {
         <div className="ci-rule" />
         <div className="flex flex-col items-center justify-between gap-1 px-4 py-2.5 text-center sm:flex-row sm:px-6 sm:text-left">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black">
-            For Those Who Refuse to QUIT.
+            For Those Who Refused to QUIT.
           </p>
           <p className="text-[11px] italic text-[#666]">
             UPSC is a marathon. Walk slow, walk long.

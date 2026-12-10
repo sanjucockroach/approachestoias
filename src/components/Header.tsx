@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Compass, BookOpen, Users, PhoneCall, List, X } from "@phosphor-icons/react";
+import { Compass, BookOpen, Users, PhoneCall, List, X, FileText, Newspaper } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "motion/react";
 import logo from "../../assets/logo.jpg";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -21,8 +21,10 @@ export default function Header({ setResourcePhase }: HeaderProps) {
   const navItems = [
     { id: "home", label: "Home", icon: Compass },
     { id: "resources", label: "Our Resources", icon: BookOpen },
+    { id: "dna", label: "DNA", icon: FileText },
+    { id: "blogs", label: "Blogs", icon: Newspaper },
     { id: "about", label: "About Us", icon: Users },
-    { id: "contact", label: "Contact Companion", icon: PhoneCall },
+    { id: "contact", label: "Contact", icon: PhoneCall },
   ];
 
   return (
@@ -47,7 +49,7 @@ export default function Header({ setResourcePhase }: HeaderProps) {
                 {isKAS ? "Approaches to KAS" : "Approach IAS"}
               </span>
               <span className="text-[9px] font-mono text-slate-400 uppercase tracking-widest block mt-0.5">
-                {isKAS ? "KPSC & Karnataka Services" : "UPSC and Beyond"}
+                {isKAS ? "KPSC & Karnataka Services" : "For Those Who Refused to Quit"}
               </span>
             </div>
           </div>
@@ -84,7 +86,7 @@ export default function Header({ setResourcePhase }: HeaderProps) {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8 text-xs font-semibold uppercase tracking-widest" id="desktop-nav-menu">
+          <nav className="hidden md:flex items-center space-x-5 lg:space-x-6 text-xs font-semibold uppercase tracking-widest whitespace-nowrap" id="desktop-nav-menu">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activePage === item.id;
@@ -104,7 +106,7 @@ export default function Header({ setResourcePhase }: HeaderProps) {
                         if (setResourcePhase) setResourcePhase("none");
                       }}
                       className={`flex items-center space-x-1.5 py-1 transition-all duration-200 cursor-pointer ${
-                        activePage === "resources" || activePage === "dna" || activePage === "blogs" || activePage === "pyq-analysis" || activePage === "mains-pyq" || activePage === "mains-approach-answers" || activePage === "mains-theme-analysis" || activePage === "metro-map" || activePage === "constitution-explorer" || activePage === "governance-pioneers" || activePage === "mythology-ethics" || activePage === "admin"
+                        activePage === "resources" || activePage === "pyq-analysis" || activePage === "mains-pyq" || activePage === "mains-approach-answers" || activePage === "mains-theme-analysis" || activePage === "metro-map" || activePage === "constitution-explorer" || activePage === "governance-pioneers" || activePage === "mythology-ethics" || activePage === "admin"
                           ? "text-brand-red border-b-2 border-brand-red font-bold"
                           : "text-slate-500 hover:text-brand-red font-medium"
                       }`}
@@ -185,26 +187,6 @@ export default function Header({ setResourcePhase }: HeaderProps) {
                           >
                             <span className="w-1.5 h-1.5 bg-brand-red rounded-full" />
                             <span>Integrity Workspace</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              navigate("/dna");
-                              setShowDropdown(false);
-                            }}
-                            className="w-full text-left px-4 py-1.5 text-slate-700 hover:bg-slate-50 hover:text-brand-red font-semibold uppercase tracking-wider transition-colors duration-150 flex items-center gap-2 cursor-pointer text-[10px]"
-                          >
-                            <span className="w-1.5 h-1.5 bg-brand-red rounded-full" />
-                            <span>DNA (Daily News Analysis)</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              navigate("/blogs");
-                              setShowDropdown(false);
-                            }}
-                            className="w-full text-left px-4 py-1.5 text-slate-700 hover:bg-slate-50 hover:text-brand-red font-semibold uppercase tracking-wider transition-colors duration-150 flex items-center gap-2 cursor-pointer text-[10px]"
-                          >
-                            <span className="w-1.5 h-1.5 bg-brand-red rounded-full" />
-                            <span>Blogs</span>
                           </button>
                         </motion.div>
                       )}
