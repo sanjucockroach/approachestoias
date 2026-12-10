@@ -79,10 +79,10 @@ function createBookTextures(book: BookData): {
   if (displayAuthor.length > 18) displayAuthor = displayAuthor.substring(0, 16) + "..";
   spineCtx.fillText(displayAuthor, 128, spineCanvas.height - 68);
 
-  // Approaches to IAS Insignia at very bottom
+  // Approach IAS Insignia at very bottom
   spineCtx.font = "bold 13px 'Geist Mono', monospace";
   spineCtx.fillStyle = "rgba(255,255,255,0.75)";
-  spineCtx.fillText("APPROACHES TO IAS", 128, spineCanvas.height - 16);
+  spineCtx.fillText("APPROACH IAS", 128, spineCanvas.height - 16);
 
   const spineTexture = new THREE.CanvasTexture(spineCanvas);
   spineTexture.colorSpace = THREE.SRGBColorSpace;
@@ -160,10 +160,10 @@ function createBookTextures(book: BookData): {
   frontCtx.font = "16px 'Geist Mono', monospace";
   frontCtx.fillText(book.edition, frontCanvas.width / 2, 770);
 
-  // Bottom Approaches to IAS seal
+  // Bottom Approach IAS seal
   frontCtx.fillStyle = "#ffffff";
   frontCtx.font = "bold 15px 'Geist Mono', monospace";
-  frontCtx.fillText("APPROACHES TO IAS · BEDROCK OF RESILIENCE", frontCanvas.width / 2, frontCanvas.height - 80);
+  frontCtx.fillText("APPROACH IAS · BEDROCK OF RESILIENCE", frontCanvas.width / 2, frontCanvas.height - 80);
 
   const frontTexture = new THREE.CanvasTexture(frontCanvas);
   frontTexture.colorSpace = THREE.SRGBColorSpace;

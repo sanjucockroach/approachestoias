@@ -17,6 +17,8 @@ import MythologyEthicsPage from "./pages/MythologyEthicsPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import RefundPolicy from "./pages/RefundPolicy";
 import AdminPanel from "./pages/AdminPanel";
+import DNAPage from "./pages/DNAPage";
+import BlogsPage from "./pages/BlogsPage";
 import ThreeDAtlas from "./pages/ThreeDAtlas";
 import UPSCBookShelfPage from "./pages/UPSCBookShelfPage";
 import KASHome from "./pages/KASHome";
@@ -55,7 +57,7 @@ export default function App() {
           <div className="flex items-center gap-2 max-w-4xl mx-auto text-left sm:text-center leading-relaxed">
             <Handshake className="w-4 h-4 text-white/70 shrink-0 hidden sm:inline" />
             <span>
-              Approaches to IAS is dedicated to the human capacity to persist when the world expects you to quit. We are your companions.
+              Approach IAS is dedicated to the human capacity to persist when the world expects you to quit. We are your companions.
             </span>
           </div>
           <button 
@@ -87,6 +89,8 @@ export default function App() {
               <Route path="/kas" element={<KASHome />} />
               <Route path="/kas-home" element={<KASHome />} />
               <Route path="/resources" element={<Resources activePhase={resourcePhase} setActivePhase={setResourcePhase} />} />
+              <Route path="/dna" element={<DNAPage />} />
+              <Route path="/blogs" element={<BlogsPage />} />
               <Route path="/bookshelf" element={<UPSCBookShelfPage />} />
               <Route path="/book-shelf" element={<UPSCBookShelfPage />} />
               <Route path="/upsc-bookshelf" element={<UPSCBookShelfPage />} />

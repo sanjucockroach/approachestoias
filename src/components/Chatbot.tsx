@@ -5,7 +5,7 @@ import {
   Handshake, UserCheck, ShieldCheck, Phone, Calendar 
 } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "motion/react";
-import chatbotIcon from "../../assets/chatbot.jpeg";
+import logo from "../../assets/logo.jpg";
 import { useNavigate } from "react-router-dom";
 
 interface Message {
@@ -46,7 +46,7 @@ export default function Chatbot() {
         {
           id: "1",
           sender: "bot",
-          text: "Hi! Welcome to Approaches to IAS! 🎯",
+          text: "Hi! Welcome to Approach IAS! 🎯",
           timestamp: new Date()
         },
         {
@@ -404,7 +404,7 @@ What would you like to explore first?`,
 
     setStep("main_menu");
     simulateBotResponse(
-      "Sure thing! Here are the core navigation options and resources of Approaches to IAS:",
+      "Sure thing! Here are the core navigation options and resources of Approach IAS:",
       600,
       getMainMenuActions()
     );
@@ -415,7 +415,7 @@ What would you like to explore first?`,
       {
         id: "1",
         sender: "bot",
-        text: "Hi! Welcome to Approaches to IAS! 🎯",
+        text: "Hi! Welcome to Approach IAS! 🎯",
         timestamp: new Date()
       },
       {
@@ -443,9 +443,9 @@ What would you like to explore first?`,
         aria-label="Open support chat"
       >
         <img 
-          src={chatbotIcon} 
-          alt="Chatbot Trigger" 
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:rotate-6"
+          src={logo} 
+          alt="Approach IAS Chatbot" 
+          className="w-full h-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
         />
         {/* Visual Pulse Indicator */}
         <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-brand-red border-2 border-white rounded-full animate-pulse"></span>
@@ -467,10 +467,10 @@ What would you like to explore first?`,
             <div className="bg-navy-950 px-3 py-2 flex items-center justify-between border-b border-slate-800 text-white shrink-0">
               <div className="flex items-center space-x-2.5">
                 <div className="w-7.5 h-7.5 rounded-full bg-white p-0.5 overflow-hidden flex items-center justify-center border border-slate-200/20">
-                  <img src={chatbotIcon} alt="Approaches to IAS Assistant" className="w-full h-full object-cover rounded-full" />
+                  <img src={logo} alt="Approach IAS Assistant" className="w-full h-full object-contain rounded-full" />
                 </div>
                 <div>
-                  <h4 className="text-[11px] font-bold font-mono tracking-wider text-brand-red-light uppercase leading-none">Approaches Bot</h4>
+                  <h4 className="text-[11px] font-bold font-mono tracking-wider text-brand-red-light uppercase leading-none">Approach IAS Bot</h4>
                   <div className="flex items-center space-x-1 mt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span className="text-[9px] text-slate-400 font-medium leading-none">Companion - Online</span>

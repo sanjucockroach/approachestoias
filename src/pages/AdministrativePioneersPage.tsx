@@ -36,7 +36,7 @@ export default function AdministrativePioneersPage() {
   });
 
   useEffect(() => {
-    document.title = "Governance Pioneers: Ethics & Case Studies | Approaches to IAS";
+    document.title = "Governance Pioneers: Ethics & Case Studies | Approach IAS";
   }, []);
 
   // Compute unique tag categories from values field

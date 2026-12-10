@@ -36,7 +36,7 @@ export default function ConstitutionExplorerPage() {
   }, []);
 
   useEffect(() => {
-    document.title = "Constitution Explorer | Approaches to IAS";
+    document.title = "Constitution Explorer | Approach IAS";
   }, []);
 
   return (

@@ -11,6 +11,7 @@ import { questions2022 } from '../data/pyq/questions2022';
 import { questions2023 } from '../data/pyq/questions2023';
 import { questions2024 } from '../data/pyq/questions2024';
 import { questions2025 } from '../data/pyq/questions2025';
+import { questions2026 } from '../data/pyq/questions2026';
 
 export const yearQuestions = {
   2014: questions2014,
@@ -24,7 +25,8 @@ export const yearQuestions = {
   2022: questions2022,
   2023: questions2023,
   2024: questions2024,
-  2025: questions2025
+  2025: questions2025,
+  2026: questions2026
 };
 
 export const yearSubjectCounts = {};
@@ -48,11 +50,12 @@ Object.entries(yearQuestions).forEach(([year, qs]) => {
   yearSubjectCounts[year] = counts;
 });
 
-export const yearsReverse = Array.from({ length: 12 }, (_, i) => ({ year: 2025 - i }));
+export const yearsReverse = Array.from({ length: 13 }, (_, i) => ({ year: 2026 - i }));
 
 export const droppedQuestionNotes = {
   2020: "2 Questions Dropped by UPSC",
-  2021: "1 Question Dropped by UPSC"
+  2021: "1 Question Dropped by UPSC",
+  2026: "1 Question Dropped by UPSC (Q89)"
 };
 
 export function classifyCognitiveSkills(questions) {

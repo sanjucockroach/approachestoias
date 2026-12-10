@@ -1561,7 +1561,7 @@ export default function KASHome() {
           ಕರ್ನಾಟಕ ನಾಗರಿಕ ಸೇವಾ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ ಸಿದ್ಧಪಡಿಸಿದ ಅಧಿಕೃತ ಶೈಕ್ಷಣಿಕ ವೇದಿಕೆ
         </p>
         <p className="text-slate-500 text-[10px] pt-2">
-          © 2026 Approaches to IAS / KAS. All rights reserved.
+          © 2026 Approach IAS / KAS. All rights reserved.
         </p>
       </footer>
 
@@ -1599,7 +1599,7 @@ export default function KASHome() {
                 </ul>
               </div>
               <p className="text-xs text-slate-500 italic">
-                * Complete high-yield notes, flowchart mind-maps, model question answers, and bilingual Kannada keys are available on the Approaches to IAS portal.
+                * Complete high-yield notes, flowchart mind-maps, model question answers, and bilingual Kannada keys are available on the Approach IAS portal.
               </p>
             </div>
 

@@ -17,7 +17,7 @@ export default function UPSCBookShelfPage() {
   const [showCategoryDrawer, setShowCategoryDrawer] = useState<boolean>(false);
 
   useEffect(() => {
-    document.title = "UPSC 3D Book Shelf | The Complete Shelf | Approaches to IAS";
+    document.title = "UPSC 3D Book Shelf | The Complete Shelf | Approach IAS";
   }, []);
 
   return (
@@ -41,7 +41,7 @@ export default function UPSCBookShelfPage() {
 
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 bg-white p-0.5 shadow-xs shrink-0">
-              <img src={logo} alt="Approaches to IAS" className="w-full h-full object-contain" />
+              <img src={logo} alt="Approach IAS" className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -157,7 +157,7 @@ export default function UPSCBookShelfPage() {
 
         <div className="flex items-center gap-4">
           <span className="text-[10px] uppercase text-brand-red font-bold">
-            Approaches to IAS · Built on Resilience
+            Approach IAS · Built on Resilience
           </span>
         </div>
       </footer>

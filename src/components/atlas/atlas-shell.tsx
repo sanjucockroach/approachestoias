@@ -112,17 +112,17 @@ function AtlasInner() {
           {/* brand */}
           <div className="flex items-center gap-3.5">
             <div className="flex h-[55px] w-[55px] items-center justify-center overflow-hidden rounded-sm bg-white border border-slate-200 shrink-0 shadow-xs">
-              <img src={logo} alt="Approaches to IAS Logo" className="h-full w-full object-contain" />
+              <img src={logo} alt="Approach IAS Logo" className="h-full w-full object-contain" />
             </div>
             <div className="flex flex-col justify-center">
               <div className="text-[12px] font-bold uppercase tracking-[0.24em] text-[#d32f2f] leading-none">
-                Approaches to IAS
+                Approach IAS
               </div>
               <div className="mt-1 text-[16px] font-bold uppercase tracking-[0.12em] text-black leading-none">
                 World Atlas
               </div>
               <div className="mt-1.5 text-[9px] font-semibold text-[#888] uppercase tracking-wider leading-none">
-                This World Atlas is indigenously made by Approaches to IAS team
+                This World Atlas is indigenously made by Approach IAS team
               </div>
             </div>
           </div>
@@ -270,7 +270,7 @@ function AtlasInner() {
             UPSC is a marathon. Walk slow, walk long.
           </p>
           <p className="text-[10px] uppercase tracking-[0.16em] text-[#999]">
-            © 2026 Approaches to IAS · Built on the bedrock of Resilience · <a href="/seo-atlas.html" className="underline hover:text-[#d32f2f] transition-colors">Atlas Directory</a>
+            © 2026 Approach IAS · Built on the bedrock of Resilience · <a href="/seo-atlas.html" className="underline hover:text-[#d32f2f] transition-colors">Atlas Directory</a>
           </p>
         </div>
       </footer>

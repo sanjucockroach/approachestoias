@@ -45,7 +45,7 @@ export default function MainsApproachAnswersPage() {
 
   // Set document title
   useEffect(() => {
-    document.title = "UPSC Mains Approach Answers | Approaches to IAS";
+    document.title = "UPSC Mains Approach Answers | Approach IAS";
   }, []);
 
   // Compute unique filters dynamically
@@ -473,7 +473,7 @@ export default function MainsApproachAnswersPage() {
 
               {/* Drawer footer information block */}
               <div className="p-4 border-t border-slate-100 bg-slate-50 text-[10px] text-center text-slate-400 font-medium font-mono">
-                APPROACHES TO IAS • SOURCE: MAINS APPROACH ANSWERS
+                APPROACH IAS • SOURCE: MAINS APPROACH ANSWERS
               </div>
             </motion.div>
           </>

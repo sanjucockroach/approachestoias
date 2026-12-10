@@ -13,7 +13,7 @@ import {
 import { analyticsService } from '../services/analyticsService';
 
 export default function PYQAnalysisPage() {
-  const [selectedYear, setSelectedYear] = useState(2025);
+  const [selectedYear, setSelectedYear] = useState(2026);
   const [selectedSubject, setSelectedSubject] = useState('all');
   const [selectedTopicSubject, setSelectedTopicSubject] = useState('polity');
   const [searchQuery, setSearchQuery] = useState('');
@@ -25,7 +25,7 @@ export default function PYQAnalysisPage() {
     if (!searchQuery.trim()) return [];
     const query = searchQuery.toLowerCase();
     const results = [];
-    for (let year = 2025; year >= 2014; year--) {
+    for (let year = 2026; year >= 2014; year--) {
       const yearQs = yearQuestions[year] || [];
       yearQs.forEach((q) => {
         if (selectedSubject !== 'all' && q.subject !== selectedSubject) return;
@@ -74,7 +74,7 @@ export default function PYQAnalysisPage() {
   const primaryTrap = trapPatternData[0]?.type || 'Language traps';
 
   useEffect(() => {
-    document.title = "UPSC Prelims PYQ Analysis 2014-2025 | Approaches to IAS";
+    document.title = "UPSC Prelims PYQ Analysis 2014-2026 | Approach IAS";
     analyticsService.track('pyq_diagnosis_view', {
       year: selectedYear,
       subject: selectedSubject,
@@ -123,7 +123,7 @@ export default function PYQAnalysisPage() {
             <div>
               <p className="font-mono text-xs tracking-widest text-brand-red uppercase mb-2">Free Companion Tool - No Login Required</p>
               <h1 className="font-display text-3xl md:text-4xl font-bold text-white">
-                UPSC Prelims PYQ Analysis | Approaches to IAS
+                UPSC Prelims PYQ Analysis | Approach IAS
               </h1>
               <p className="text-slate-400 mt-2 text-sm max-w-3xl leading-relaxed">
                 Comprehensive Pattern Analysis {totalStatistics.yearRange} — {totalStatistics.totalQuestions} Questions Mapped by Cognitive Demands and Trap Patterns.
@@ -148,8 +148,8 @@ export default function PYQAnalysisPage() {
 
           <div className="grid grid-cols-2 gap-5 mt-8 pt-6 border-t border-slate-800 md:grid-cols-4">
             {[
-              { label: 'Years Covered', value: '12' },
-              { label: 'Questions Mapped', value: '1,197+' },
+              { label: 'Years Covered', value: `${totalStatistics.totalYears}` },
+              { label: 'Questions Mapped', value: `${totalStatistics.totalQuestions}` },
               { label: 'Subject Clusters', value: '8' },
               { label: 'Analysis Depth', value: 'Full Diagnosis' },
             ].map(stat => (
@@ -235,7 +235,7 @@ export default function PYQAnalysisPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
             <div>
               <h2 className="font-display text-xl font-bold text-slate-800">
-                UPSC Prelims {selectedYear} Analysis | Approaches to IAS
+                UPSC Prelims {selectedYear} Analysis | Approach IAS
               </h2>
               <p className="text-slate-500 text-sm">{yearSummaryText}</p>
             </div>

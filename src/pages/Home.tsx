@@ -28,7 +28,7 @@ export default function Home() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "Approaches to IAS: For Those Who Refused to Quit";
+    document.title = "Approach IAS: For Those Who Refused to Quit";
   }, []);
   
   // Selected trait for philosophy viewer
@@ -267,7 +267,7 @@ export default function Home() {
                 </p>
 
                 <div className="mt-6 border-t border-navy-800 pt-4 space-y-3">
-                  <h5 className="text-sm font-bold tracking-tight text-white">At Approaches to IAS, we focus on the positive symbolism:</h5>
+                  <h5 className="text-sm font-bold tracking-tight text-white">At Approach IAS, we focus on the positive symbolism:</h5>
                   <ul className="space-y-2 text-xs text-slate-300">
                     <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-brand-red shrink-0" /><span>An aspirant <strong className="text-white">survives</strong> where others give up.</span></li>
                     <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-brand-red shrink-0" /><span>It <strong className="text-white">adapts</strong>.</span></li>
@@ -287,7 +287,7 @@ export default function Home() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
-              <span className="text-xs font-mono font-bold text-brand-red tracking-widest uppercase block">Why the name Approaches to IAS</span>
+              <span className="text-xs font-mono font-bold text-brand-red tracking-widest uppercase block">Why the name Approach IAS</span>
               
               <h2 className="text-3xl sm:text-4xl font-display font-bold text-navy-950 leading-tight">
                 India’s First Academy Dedicated to the Science of Resilience.

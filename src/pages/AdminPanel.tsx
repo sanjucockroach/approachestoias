@@ -66,8 +66,8 @@ export default function AdminPanel() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    const expectedUsername = import.meta.env.VITE_ADMIN_USERNAME || "admin";
-    const expectedPassword = import.meta.env.VITE_ADMIN_PASSWORD || "Approaches2026!";
+    const expectedUsername = import.meta.env.VITE_ADMIN_USERNAME || "ApproachIAS";
+    const expectedPassword = import.meta.env.VITE_ADMIN_PASSWORD || "Approachestoias@2027";
 
     if (usernameInput === expectedUsername && passwordInput === expectedPassword) {
       setIsAuthenticated(true);

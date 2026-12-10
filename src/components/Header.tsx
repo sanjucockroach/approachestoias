@@ -40,11 +40,11 @@ export default function Header({ setResourcePhase }: HeaderProps) {
             id="header-logo-container"
           >
             <div className="w-[58px] h-[58px] bg-white rounded-lg border border-slate-200 overflow-hidden flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-105 shrink-0">
-              <img src={logo} alt="Approaches to IAS Logo" className="w-full h-full object-contain" />
+              <img src={logo} alt="Approach IAS Logo" className="w-full h-full object-contain" />
             </div>
             <div>
               <span className="font-display font-bold text-xl sm:text-2xl tracking-tight text-navy-950 block leading-none">
-                {isKAS ? "Approaches to KAS" : "Approaches to IAS"}
+                {isKAS ? "Approaches to KAS" : "Approach IAS"}
               </span>
               <span className="text-[9px] font-mono text-slate-400 uppercase tracking-widest block mt-0.5">
                 {isKAS ? "KPSC & Karnataka Services" : "UPSC and Beyond"}
@@ -104,7 +104,7 @@ export default function Header({ setResourcePhase }: HeaderProps) {
                         if (setResourcePhase) setResourcePhase("none");
                       }}
                       className={`flex items-center space-x-1.5 py-1 transition-all duration-200 cursor-pointer ${
-                        activePage === "resources" || activePage === "pyq-analysis" || activePage === "mains-pyq" || activePage === "mains-approach-answers" || activePage === "mains-theme-analysis" || activePage === "metro-map" || activePage === "constitution-explorer" || activePage === "governance-pioneers" || activePage === "mythology-ethics" || activePage === "admin"
+                        activePage === "resources" || activePage === "dna" || activePage === "blogs" || activePage === "pyq-analysis" || activePage === "mains-pyq" || activePage === "mains-approach-answers" || activePage === "mains-theme-analysis" || activePage === "metro-map" || activePage === "constitution-explorer" || activePage === "governance-pioneers" || activePage === "mythology-ethics" || activePage === "admin"
                           ? "text-brand-red border-b-2 border-brand-red font-bold"
                           : "text-slate-500 hover:text-brand-red font-medium"
                       }`}
@@ -188,25 +188,23 @@ export default function Header({ setResourcePhase }: HeaderProps) {
                           </button>
                           <button
                             onClick={() => {
-                              navigate("/resources");
-                              if (setResourcePhase) setResourcePhase("editorials");
+                              navigate("/dna");
                               setShowDropdown(false);
                             }}
                             className="w-full text-left px-4 py-1.5 text-slate-700 hover:bg-slate-50 hover:text-brand-red font-semibold uppercase tracking-wider transition-colors duration-150 flex items-center gap-2 cursor-pointer text-[10px]"
                           >
                             <span className="w-1.5 h-1.5 bg-brand-red rounded-full" />
-                            <span>Daily Editorial Analysis</span>
+                            <span>DNA (Daily News Analysis)</span>
                           </button>
                           <button
                             onClick={() => {
-                              navigate("/resources");
-                              if (setResourcePhase) setResourcePhase("blog");
+                              navigate("/blogs");
                               setShowDropdown(false);
                             }}
                             className="w-full text-left px-4 py-1.5 text-slate-700 hover:bg-slate-50 hover:text-brand-red font-semibold uppercase tracking-wider transition-colors duration-150 flex items-center gap-2 cursor-pointer text-[10px]"
                           >
                             <span className="w-1.5 h-1.5 bg-brand-red rounded-full" />
-                            <span>Companion Blogs</span>
+                            <span>Blogs</span>
                           </button>
                         </motion.div>
                       )}

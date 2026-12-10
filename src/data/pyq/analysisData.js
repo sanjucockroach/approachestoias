@@ -1,5 +1,5 @@
 // UPSC Prelims PYQ Analysis Data Configuration
-// Years 2014-2025
+// Years 2014-2026
 // CORRECTED: Statistics now match actual question counts in data files
 
 export const analysisData = [
@@ -206,14 +206,31 @@ export const analysisData = [
     },
     documentPath: '/analysis/UPSC_2025_PYQ_Analysis.docx',
     documentTitle: 'UPSC Prelims 2025 PYQ Pattern Analysis'
+  },
+  {
+    year: 2026,
+    totalQuestions: 100,
+    deletedQuestions: [89],
+    statistics: {
+      polity: 12,
+      economy: 14,
+      geography: 10,
+      history: 21,
+      environment: 12,
+      science: 17,
+      currentAffairs: 3,
+      international: 11
+    },
+    documentPath: '/analysis/UPSC_2026_PYQ_Analysis.docx',
+    documentTitle: 'UPSC Prelims 2026 PYQ Pattern Analysis'
   }
 ];
 
 // Total statistics across all years
 export const totalStatistics = {
-  totalYears: 12,
+  totalYears: 13,
   totalQuestions: analysisData.reduce((sum, year) => sum + year.totalQuestions, 0),
-  yearRange: '2014-2025',
+  yearRange: '2014-2026',
   subjectAggregates: {
     polity: analysisData.reduce((sum, year) => sum + year.statistics.polity, 0),
     economy: analysisData.reduce((sum, year) => sum + year.statistics.economy, 0),

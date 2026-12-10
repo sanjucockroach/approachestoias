@@ -59,7 +59,7 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
       {/* Page Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-xs font-mono font-bold text-brand-red tracking-widest uppercase bg-brand-red-light px-3.5 py-1 rounded-full border border-brand-red/10">
-          Approaches to IAS Repository
+          Approach IAS Repository
         </span>
         <h1 className="text-3xl sm:text-4xl font-display font-bold text-navy-950">
           Explore the Unexplored
@@ -317,12 +317,12 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
                 </div>
               </motion.div>
 
-              {/* Card 4: Daily Editorial Analysis */}
+              {/* Card 4: Daily News Analysis (DNA) */}
               <motion.div 
                 variants={cardVariants}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 onMouseMove={handleMouseMove}
-                onClick={() => setActivePhase("editorials")}
+                onClick={() => navigate("/dna")}
                 className="spotlight-card shadow-xs hover:shadow-md group transition-all duration-300 cursor-pointer"
               >
                 <div className="spotlight-card-inner card-blueprint p-8 bg-white flex flex-col justify-between h-full">
@@ -333,7 +333,7 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
                     <div className="space-y-2">
                       <span className="text-[10px] font-mono font-bold text-brand-red uppercase tracking-wider">GS Syllabus Linkages</span>
                       <h3 className="text-lg font-display font-bold text-navy-950">
-                        Daily Editorial Analysis
+                        DNA (Daily News Analysis)
                       </h3>
                       <p className="text-xs text-slate-500 leading-relaxed">
                         Stay ahead with professional, syllabus-mapped analysis of daily newspaper editorials. Cite legal cases, stats, and structures.
@@ -341,7 +341,7 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
                     </div>
                   </div>
                   <button className="mt-8 bg-[#171717] hover:bg-black text-white text-xs font-bold uppercase tracking-wider py-3.5 px-6 rounded-xl transition duration-150 flex items-center justify-center gap-2 cursor-pointer w-full shadow-xs">
-                    <span>Enter Editorials</span>
+                    <span>Open DNA</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
@@ -352,7 +352,7 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
                 variants={cardVariants}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 onMouseMove={handleMouseMove}
-                onClick={() => setActivePhase("blog")}
+                onClick={() => navigate("/blogs")}
                 className="spotlight-card shadow-xs hover:shadow-md group transition-all duration-300 cursor-pointer"
               >
                 <div className="spotlight-card-inner card-blueprint p-8 bg-white flex flex-col justify-between h-full">
@@ -363,7 +363,7 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
                     <div className="space-y-2">
                       <span className="text-[10px] font-mono font-bold text-brand-red uppercase tracking-wider">Companion Chronicles</span>
                       <h3 className="text-lg font-display font-bold text-navy-950">
-                        Companion Blogs
+                        Blogs
                       </h3>
                       <p className="text-xs text-slate-500 leading-relaxed">
                         Read strategic advice, mental resilience blueprints, and honest experience logs from ex-aspirants who survived the UPSC grind.
@@ -371,7 +371,7 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
                     </div>
                   </div>
                   <button className="mt-8 bg-[#171717] hover:bg-black text-white text-xs font-bold uppercase tracking-wider py-3.5 px-6 rounded-xl transition duration-150 flex items-center justify-center gap-2 cursor-pointer w-full shadow-xs">
-                    <span>Enter Blogs</span>
+                    <span>Open Blogs</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
@@ -498,7 +498,7 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
                         UPSC Prelims PYQ Analysis
                       </h3>
                       <p className="text-xs text-slate-500 leading-relaxed">
-                        A granular database covering 12 years (2014-2025) and 1,197+ questions decoded by cognitive demands, logical trap patterns, and step-by-step diagnostic workflows.
+                        A granular database covering 13 years (2014-2026) and 1,297+ questions decoded by cognitive demands, logical trap patterns, and step-by-step diagnostic workflows.
                       </p>
                     </div>
                     <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 text-[11px] text-slate-500 leading-relaxed">
@@ -1079,7 +1079,7 @@ export default function Resources({ activePhase: propActivePhase, setActivePhase
           <Sparkle className="w-6 h-6 animate-pulse" />
         </div>
         <div>
-          <h4 className="text-sm font-bold text-navy-950">Approaches to IAS Support Integrity</h4>
+          <h4 className="text-sm font-bold text-navy-950">Approach IAS Support Integrity</h4>
           <p className="text-xs text-slate-500 mt-1 leading-relaxed">
             All primary mapping tools and analytical platforms remain completely open-access and free. No paywalls, no popups, and no advertising. We stand with you as companions through the journey.
           </p>

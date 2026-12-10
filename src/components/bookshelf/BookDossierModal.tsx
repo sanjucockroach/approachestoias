@@ -160,7 +160,7 @@ export default function BookDossierModal({ book, onClose, onSelectBook }: BookDo
               )}
             </div>
             <p className="text-[10px] text-slate-400 italic">
-              *Approaches to IAS provides direct deep-links to publicly available NCERT PDFs and open-access educational sources for student welfare.
+              *Approach IAS provides direct deep-links to publicly available NCERT PDFs and open-access educational sources for student welfare.
             </p>
           </div>
 

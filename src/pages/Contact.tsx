@@ -127,7 +127,7 @@ ${formData.message}`;
                   "Breathe. Just breathe. Look at your desk. You have fought through hundreds of silent nights. Your worth is not bound to a UPSC roll-number PDF. You are highly capable, highly resilient, and you are built to survive. You do not have to conquer the whole syllabus tonight. Close the books. Drink a glass of water. Turn off the light. Sleep peacefully. We are here holding your hands. Tomorrow is a fresh morning."
                 </p>
                 <div className="flex justify-between items-center text-[10px] font-mono text-slate-400">
-                  <span>From your Approaches to IAS Companion Team</span>
+                  <span>From your Approach IAS Companion Team</span>
                   <button 
                     onClick={() => setSosActivated(false)} 
                     className="text-slate-500 hover:text-white underline cursor-pointer"
