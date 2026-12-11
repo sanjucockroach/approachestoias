@@ -4,11 +4,14 @@ import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import {
   getEditorials,
-  saveEditorial,
-  deleteEditorial,
+  fetchEditorials,
+  saveEditorialRemote,
+  deleteEditorialRemote,
   getBlogs,
-  saveBlog,
-  deleteBlog,
+  fetchBlogs,
+  saveBlogRemote,
+  deleteBlogRemote,
+  uploadImageToBlob,
   EditorialItem,
   BlogItem
 } from "../data/resourcesDb";
@@ -62,6 +65,8 @@ export default function AdminPanel() {
   useEffect(() => {
     setEditorials(getEditorials());
     setBlogs(getBlogs());
+    fetchEditorials().then(setEditorials);
+    fetchBlogs().then(setBlogs);
   }, []);
 
   const handleLogin = (e: React.FormEvent) => {
@@ -85,26 +90,25 @@ export default function AdminPanel() {
     }, 4000);
   };
 
-  // Convert image to Base64
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>, type: "editorial" | "blog") => {
+  // Upload image to Vercel Blob (falls back to Base64 in local dev)
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, type: "editorial" | "blog") => {
     const file = e.target.files?.[0];
     if (file) {
-      if (file.size > 2 * 1024 * 1024) {
-        showFeedback("error", "Image file must be less than 2MB");
+      if (file.size > 4 * 1024 * 1024) {
+        showFeedback("error", "Image file must be less than 4MB");
         return;
       }
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        if (typeof reader.result === "string") {
-          if (type === "editorial") {
-            setEditImage(reader.result);
-          } else {
-            setBlogImage(reader.result);
-          }
-          showFeedback("success", "Image uploaded and converted successfully!");
+      try {
+        const url = await uploadImageToBlob(file);
+        if (type === "editorial") {
+          setEditImage(url);
+        } else {
+          setBlogImage(url);
         }
-      };
-      reader.readAsDataURL(file);
+        showFeedback("success", "Image uploaded successfully!");
+      } catch {
+        showFeedback("error", "Failed to upload image.");
+      }
     }
   };
 
@@ -143,7 +147,7 @@ export default function AdminPanel() {
   };
 
   // Submit Editorial
-  const handleEditorialSubmit = (e: React.FormEvent) => {
+  const handleEditorialSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editTitle || !editSummary || !editContent) {
       showFeedback("error", "Please fill in Title, Summary, and Content.");
@@ -156,7 +160,7 @@ export default function AdminPanel() {
 
     const formattedTakeaways = editTakeaways.filter(t => t.trim() !== "");
 
-    const newEd = saveEditorial({
+    const newEd = await saveEditorialRemote({
       title: editTitle,
       date: editDate,
       syllabusTag: editSyllabus,
@@ -179,7 +183,7 @@ export default function AdminPanel() {
   };
 
   // Submit Blog
-  const handleBlogSubmit = (e: React.FormEvent) => {
+  const handleBlogSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!blogTitle || !blogSummary || !blogContent) {
       showFeedback("error", "Please fill in Title, Summary, and Content.");
@@ -190,7 +194,7 @@ export default function AdminPanel() {
       ? blogContent.split("\n\n").map(p => `<p>${p.replace(/\n/g, "<br />")}</p>`).join("")
       : blogContent;
 
-    const newBlogs = saveBlog({
+    const newBlogs = await saveBlogRemote({
       title: blogTitle,
       date: blogDate,
       category: blogCategory,
@@ -231,17 +235,17 @@ export default function AdminPanel() {
   };
 
   // Delete Handlers
-  const handleDeleteEditorial = (id: string) => {
+  const handleDeleteEditorial = async (id: string) => {
     if (confirm("Are you sure you want to delete this editorial?")) {
-      const updated = deleteEditorial(id);
+      const updated = await deleteEditorialRemote(id);
       setEditorials(updated);
       showFeedback("success", "Editorial deleted successfully.");
     }
   };
 
-  const handleDeleteBlog = (id: string) => {
+  const handleDeleteBlog = async (id: string) => {
     if (confirm("Are you sure you want to delete this blog post?")) {
-      const updated = deleteBlog(id);
+      const updated = await deleteBlogRemote(id);
       setBlogs(updated);
       showFeedback("success", "Blog post deleted successfully.");
     }

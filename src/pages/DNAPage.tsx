@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { ArrowLeft, Sparkle, Clock, MagnifyingGlass, FileText, BookOpen } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
-import { getEditorials, EditorialItem } from "../data/resourcesDb";
+import { getEditorials, fetchEditorials, EditorialItem } from "../data/resourcesDb";
 
 const ARTICLE_PROSE_CLASSES =
   "text-sm text-slate-700 leading-relaxed space-y-4 font-sans max-w-none " +
@@ -31,6 +31,12 @@ export default function DNAPage() {
     if (eds.length > 0) {
       setSelectedEdId(eds[0].id);
     }
+    fetchEditorials().then((remoteEds) => {
+      setEditorials(remoteEds);
+      if (remoteEds.length > 0) {
+        setSelectedEdId((prev) => prev || remoteEds[0].id);
+      }
+    });
   }, []);
 
   const syllabusFilters = useMemo(() => {

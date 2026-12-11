@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { ArrowLeft, Sparkle, Clock, MagnifyingGlass, BookOpen, FileText } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
-import { getBlogs, BlogItem } from "../data/resourcesDb";
+import { getBlogs, fetchBlogs, BlogItem } from "../data/resourcesDb";
 
 const BLOG_PROSE_CLASSES =
   "text-sm text-slate-700 leading-relaxed space-y-4 font-sans max-w-none " +
@@ -27,6 +27,9 @@ export default function BlogsPage() {
   useEffect(() => {
     document.title = "Blogs & Aspirant Chronicles | Approach IAS";
     setBlogs(getBlogs());
+    fetchBlogs().then((remoteBlogs) => {
+      setBlogs(remoteBlogs);
+    });
   }, []);
 
   const categories = useMemo(() => {

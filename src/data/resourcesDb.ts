@@ -190,3 +190,174 @@ export function deleteBlog(id: string): BlogItem[] {
   localStorage.setItem(LOCAL_STORAGE_KEY_BLOGS, JSON.stringify(filtered));
   return filtered;
 }
+
+// ==========================================
+// VERCEL BLOB REMOTE SYNC HELPERS
+// ==========================================
+
+export async function fetchEditorials(): Promise<EditorialItem[]> {
+  try {
+    const res = await fetch("/api/editorials", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.items) && data.items.length > 0) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY_EDITORIALS, JSON.stringify(data.items));
+        } catch {
+          // ignore localStorage quota errors
+        }
+        return data.items;
+      }
+    }
+  } catch (e) {
+    console.warn("Falling back to local editorials:", e);
+  }
+  return getEditorials();
+}
+
+export async function saveEditorialRemote(
+  item: Omit<EditorialItem, "id"> & { id?: string }
+): Promise<EditorialItem[]> {
+  try {
+    const res = await fetch("/api/editorials", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ item, seedFallback: SEED_EDITORIALS }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY_EDITORIALS, JSON.stringify(data.items));
+        } catch {
+          // ignore localStorage quota errors
+        }
+        return data.items;
+      }
+    }
+  } catch (e) {
+    console.error("Failed to save editorial to Vercel Blob:", e);
+  }
+  return saveEditorial(item);
+}
+
+export async function deleteEditorialRemote(id: string): Promise<EditorialItem[]> {
+  try {
+    const res = await fetch(`/api/editorials?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY_EDITORIALS, JSON.stringify(data.items));
+        } catch {
+          // ignore localStorage quota errors
+        }
+        return data.items;
+      }
+    }
+  } catch (e) {
+    console.error("Failed to delete editorial from Vercel Blob:", e);
+  }
+  return deleteEditorial(id);
+}
+
+export async function fetchBlogs(): Promise<BlogItem[]> {
+  try {
+    const res = await fetch("/api/blogs", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.items) && data.items.length > 0) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY_BLOGS, JSON.stringify(data.items));
+        } catch {
+          // ignore localStorage quota errors
+        }
+        return data.items;
+      }
+    }
+  } catch (e) {
+    console.warn("Falling back to local blogs:", e);
+  }
+  return getBlogs();
+}
+
+export async function saveBlogRemote(
+  item: Omit<BlogItem, "id"> & { id?: string }
+): Promise<BlogItem[]> {
+  try {
+    const res = await fetch("/api/blogs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ item, seedFallback: SEED_BLOGS }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY_BLOGS, JSON.stringify(data.items));
+        } catch {
+          // ignore localStorage quota errors
+        }
+        return data.items;
+      }
+    }
+  } catch (e) {
+    console.error("Failed to save blog to Vercel Blob:", e);
+  }
+  return saveBlog(item);
+}
+
+export async function deleteBlogRemote(id: string): Promise<BlogItem[]> {
+  try {
+    const res = await fetch(`/api/blogs?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY_BLOGS, JSON.stringify(data.items));
+        } catch {
+          // ignore localStorage quota errors
+        }
+        return data.items;
+      }
+    }
+  } catch (e) {
+    console.error("Failed to delete blog from Vercel Blob:", e);
+  }
+  return deleteBlog(id);
+}
+
+export async function uploadImageToBlob(file: File): Promise<string> {
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === "string") resolve(reader.result);
+      else reject(new Error("Failed to read file"));
+    };
+    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.readAsDataURL(file);
+  });
+
+  try {
+    const res = await fetch("/api/upload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        filename: file.name,
+        contentType: file.type,
+        data: dataUrl,
+      }),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json.url) return json.url;
+    }
+  } catch (e) {
+    console.warn("Blob upload failed, falling back to data URL:", e);
+  }
+  return dataUrl;
+}
